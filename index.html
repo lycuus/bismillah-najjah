@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISMILLAH NAJJAH | Portal Ujian Termin 1 Syariah Islamiyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #070a09;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(16, 24, 21, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --primary: #2dd4bf;
+      --primary-dark: #0f766e;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-ar: 'Amiri', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.65;
+      padding-bottom: 90px;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== BACKGROUND AMBIENT ===== */
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(251, 191, 36, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(15, 118, 110, 0.16) 0%, transparent 50%);
+    }
+    .floating-container {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    }
+    .arabic-float {
+      position: absolute; font-family: var(--font-ar);
+      color: rgba(255, 255, 255, 0.03); white-space: nowrap;
+      animation: floatAnim linear infinite;
+    }
+    @keyframes floatAnim {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(12deg); opacity: 0; }
+    }
+
+    /* ===== LOAD PREVIEW / BISMILLAH NAJJAH SPLASH ===== */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #0d2621 0%, #060908 72%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .loader-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 28px;
+      padding: 36px 44px;
+      max-width: 440px; width: 100%;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: pulseCard 2s ease-in-out infinite alternate;
+    }
+    @keyframes pulseCard {
+      from { box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 25px rgba(45, 212, 191, 0.12); }
+      to { box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 45px rgba(45, 212, 191, 0.28); }
+    }
+    .loader-ar {
+      font-family: var(--font-ar);
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .loader-brand {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fff 20%, var(--primary) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .loader-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .loader-bar-wrap {
+      width: 100%; height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .loader-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      animation: loadFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes loadFill { from { width: 0%; } to { width: 100%; } }
+    .loader-skip {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.78rem; cursor: pointer; font-family: inherit;
+    }
+    .loader-skip:hover { color: #fff; }
+
+    /* ===== DESKTOP NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      width: 92%; max-width: 1220px; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 24px; border-radius: 999px;
+      background: rgba(12, 18, 16, 0.62);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; }
+    .logo-icon {
+      min-width: 44px; height: 34px; padding: 0 10px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #041c17; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #03221c; font-weight: 700; font-size: 0.86rem;
+      padding: 9px 20px; border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); }
+
+    /* ===== MOBILE GLASS BACKDOOR DOCK (ALA INSTAGRAM / iOS GLASS) ===== */
+    .mobile-dock {
+      display: none;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .hero {
+      padding: 120px 0 56px;
+      display: grid; grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px; align-items: center;
+    }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); margin-bottom: 18px; color: var(--primary);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+    .hero-title { font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.12; margin-bottom: 16px; }
+    .gradient-text {
+      background: linear-gradient(120deg, var(--primary) 0%, #ffffff 55%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: var(--muted); font-size: 1.02rem; max-width: 560px; margin-bottom: 24px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn-glass {
+      padding: 10px 20px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.2s;
+    }
+    .btn-glass:hover { border-color: var(--primary); color: var(--primary); }
+
+    .quote-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px; margin-top: 8px;
+    }
+    .quote-ar { font-family: var(--font-ar); font-size: 1.55rem; color: var(--primary); direction: rtl; text-align: right; }
+    .quote-id { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+    /* ===== GLASS ID CARD (ALA LYCUS-ARABIC) ===== */
+    .id-card-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      max-width: 370px; width: 100%; margin: 0 auto;
+    }
+    .id-photo {
+      width: 100%; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .id-photo img { width: 100%; height: auto; display: block; object-fit: contain; }
+    .id-name { font-size: 1.2rem; font-weight: 800; }
+    .id-role { font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .id-prayer {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 14px; padding: 10px 12px; font-size: 0.82rem; color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .id-prayer .ar { font-family: var(--font-ar); font-size: 1.15rem; color: var(--gold); display: block; margin-top: 4px; direction: rtl; text-align: right; }
+    .id-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+    /* ===== SECTION HEADERS ===== */
+    .sec-head { margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .sec-title { font-size: 1.85rem; font-weight: 800; }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; }
+
+    /* ===== GLASS CARDS GRID (5 MADDAH) ===== */
+    .maddah-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px; margin-bottom: 58px;
+    }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 212, 191, 0.4);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(45, 212, 191, 0.12);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .card-num {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14); color: var(--primary);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+    .card-ar { font-family: var(--font-ar); font-size: 1.35rem; color: var(--gold); direction: rtl; }
+    .card-title { font-size: 1.22rem; font-weight: 800; margin-bottom: 8px; }
+    .card-tahdidan {
+      font-size: 0.84rem; color: var(--muted);
+      background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 16px;
+    }
+    .card-tahdidan strong { color: #e2e8f0; }
+    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .act-btn {
+      flex: 1 1 120px; text-align: center; padding: 9px 14px; border-radius: 12px;
+      font-size: 0.83rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.18s;
+    }
+    .act-web { background: var(--primary); color: #04201a; }
+    .act-web:hover { filter: brightness(1.08); }
+    .act-pdf { background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border); color: #fff; }
+    .act-pdf:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== HASIL TERMIN SECTION (DIPERTAHANKAN!) ===== */
+    .hasil-section { margin-bottom: 58px; }
+    .hasil-panel {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(251, 191, 36, 0.05));
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      backdrop-filter: blur(22px);
+      border-radius: 24px;
+      padding: 26px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .hasil-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .tk-pill {
+      padding: 5px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+    }
+    .tk-pill.active { border-color: var(--primary); color: var(--primary); }
+
+    /* ===== MOTIVATION GRID ===== */
+    .motivation-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 30px;
+    }
+    .motiv-card {
+      background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); border-radius: 20px; padding: 20px;
+    }
+    .motiv-quote { font-size: 0.9rem; color: #e2e8f0; font-style: italic; margin-bottom: 10px; }
+    .motiv-author { font-size: 0.8rem; font-weight: 700; color: var(--gold); }
+
+    /* ===== RESPONSIVE & MOBILE GLASS BACKDOOR ===== */
+    @media (max-width: 860px) {
+      .navbar .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 96px; gap: 28px; }
+      .mobile-dock {
+        position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+        width: calc(100% - 28px); max-width: 440px; z-index: 900;
+        display: flex; justify-content: space-around; align-items: center;
+        padding: 10px 12px; border-radius: 26px;
+        /* Glass Backdoor ala Instagram / iOS */
+        background: rgba(18, 25, 23, 0.58);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      }
+      .dock-item {
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        font-size: 0.68rem; font-weight: 600; color: var(--muted);
+        padding: 4px 10px; border-radius: 14px;
+      }
+      .dock-item.active, .dock-item:hover {
+        color: var(--primary);
+        background: rgba(45, 212, 191, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER: BISMILLAH NAJJAH -->
+  <div id="preloader">
+    <div class="loader-glass">
+      <div class="loader-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="loader-brand">BISMILLAH NAJJAH</div>
+      <div class="loader-sub">Portal Simulasi Ujian Termin 1 · Syariah Islamiyah Al-Azhar Cairo</div>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+      <button class="loader-skip" onclick="hideLoader()">Lewati Preview →</button>
+    </div>
+  </div>
+
+  <div class="bg-glow"></div>
+  <div id="floating-texts" class="floating-container"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">KAF</div>
+      <span>BISMILLAH NAJJAH</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#ujian">Simulasi Ujian</a>
+      <a href="#hasil-termin">Hasil Termin</a>
+      <a href="#motivasi">Motivasi</a>
+    </div>
+    <a href="#ujian" class="btn-primary">Mulai Latihan</a>
+  </nav>
+
+  <!-- MOBILE GLASS BACKDOOR DOCK (INSTAGRAM-STYLE) -->
+  <nav class="mobile-dock" aria-label="Mobile Glass Navigation">
+    <a href="#home" class="dock-item active"><i data-lucide="home" style="width:18px;height:18px;"></i><span>Home</span></a>
+    <a href="#ujian" class="dock-item"><i data-lucide="file-check-2" style="width:18px;height:18px;"></i><span>Ujian</span></a>
+    <a href="#hasil-termin" class="dock-item"><i data-lucide="award" style="width:18px;height:18px;"></i><span>Hasil</span></a>
+    <a href="#motivasi" class="dock-item"><i data-lucide="sparkles" style="width:18px;height:18px;"></i><span>Motivasi</span></a>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div>
+        <div class="pill-badge">
+          <span class="dot"></span> Tahdidan Ter-Akid · Termin 1 Syariah Islamiyah
+        </div>
+        <h1 class="hero-title">
+          Siap Tempur Ujian <br />
+          <span class="gradient-text">Al-Azhar Cairo TK 1</span>
+        </h1>
+        <p class="hero-sub">
+          Portal latihan ujian lengkap sesuai tahdidan resmi 5 maddah. Tersedia versi <strong>PDF Soal Saja</strong> untuk latihan tulis mandiri &amp; versi <strong>Website Interaktif</strong> dengan kunci jawaban kitab + ringkasan mudah dihafal.
+        </p>
+        <div class="hero-actions">
+          <a href="#ujian" class="btn-primary">🚀 Pilih Maddah Ujian</a>
+          <a href="ringkasan.html" class="btn-glass"><i data-lucide="book-open" style="width:16px;"></i> Buka Hasil Termin</a>
+        </div>
+        <div class="quote-box">
+          <div class="quote-ar">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
+          <div class="quote-id">"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="id-card-glass">
+          <div class="id-photo">
+            <img src="aing.jpeg" alt="Kemas Irfan Hamid" />
+          </div>
+          <div class="id-name">Kemas Irfan Hamid</div>
+          <div class="id-role">Syariah Islamiyah · Tingkat 1 Termin 1</div>
+          <div class="id-prayer">
+            Selesaikan S1 di Al-Azhar Cairo dengan hasil Mumtaz/Jayyid Jiddan, lalu lanjutkan cita-cita studi ke Eropa.
+            <span class="ar">اَللَّهُمَّ يَسِّرْ وَلَا تُعَسِّرْ</span>
+          </div>
+          <div class="id-meta">
+            <span>ID #2026-KI</span>
+            <span>Al-Azhar Cairo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 MADDAH EXAM SECTION -->
+    <section id="ujian">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Simulasi Ujian <span class="gradient-text">5 Maddah</span></h2>
+          <p class="sec-sub">Semua soal disusun persis sesuai tahdidan halaman kitab. Format esai &amp; koreksi khas Al-Azhar (100 Derajat).</p>
+        </div>
+      </div>
+
+      <div class="maddah-grid">
+        <!-- 1. TARIKH TASYRI -->
+        <article class="glass-card">
+          <div>
+            <div class="card-top">
+              <span class="card-num">MADDAH 01</span>
+              <span class="card-ar">تاريخ التشريع</span>
+            </div>
+            <h3 class="card-title">1. Tarikh Tasyri' Al-Islami</h3>
+            <div class="card-tahdidan">
+              <strong>Dr. Hasan:</strong> Hal. 17–142<br />
+              <strong>Dr. Ahmad Sya'ban:</strong> Hal. 395–Akhir Kitab
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="تاريخ تشريع - أولى شريعة/Latihan_Ujian_Tarikh_Tasyri_TK1_T1.html" class="act-btn act-web"><i data-lucide="globe" style="width:15px;"></i> Website + Kunci</a>
+            <a href="تاريخ تشريع - أولى شريعة/Latihan_Ujian_Tarikh_Tasyri_TK1_T1_SOAL_SAJA.pdf" target="_blank" class="act-btn act-pdf"><i data-lucide="file-text" style="width:15px;"></i> PDF Soal Saja</a>
+          </div>
+        </article>
+
+        <!-- 2. ILMU HADITS -->
+        <article class="glass-card">
+          <div>
+            <div class="card-top">
+              <span class="card-num">MADDAH 02</span>
+              <span class="card-ar">علوم الحديث</span>
+            </div>
+            <h3 class="card-title">2. Ilmu Hadits (Ta'liq Tadrib ar-Rawi)</h3>
+            <div class="card-tahdidan">
+              <strong>Dr. Musthafa Abul Khoir:</strong> 29–32, 58–71, 90, 131–132, 153–158, 168–169, 174–177<br />
+              <strong>Dr. Abdul Muhsin:</strong> 180–181, 187–206, 211–215, 220–229, 239–241<br />
+              <em>Catatan: Fokus yang di bawah garis (ta'liq)</em>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="علوم الحديث/Latihan_Ujian_Ilmu_Hadits_TK1_T1.html" class="act-btn act-web"><i data-lucide="globe" style="width:15px;"></i> Website + Kunci</a>
+            <a href="علوم الحديث/Latihan_Ujian_Ilmu_Hadits_TK1_T1_SOAL_SAJA.pdf" target="_blank" class="act-btn act-pdf"><i data-lucide="file-text" style="width:15px;"></i> PDF Soal Saja</a>
+          </div>
+        </article>
+
+        <!-- 3. TAFSIR AYAT AHKAM -->
+        <article class="glass-card">
+          <div>
+            <div class="card-top">
+              <span class="card-num">MADDAH 03</span>
+              <span class="card-ar">تفسير آيات الأحكام</span>
+            </div>
+            <h3 class="card-title">3. Tafsir Ayat Ahkam (Ibn al-Faras)</h3>
+            <div class="card-tahdidan">
+              <strong>Dr. Muhammad Rojab:</strong> Hal. 13–44 <em>(cukup hafal qaulnya saja)</em><br />
+              <strong>Dr. Umar Amin:</strong> Hal. 175–233
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="تفسير آيات الأحكام/Latihan_Ujian_Tafsir_Ahkam_TK1_T1.html" class="act-btn act-web"><i data-lucide="globe" style="width:15px;"></i> Website + Kunci</a>
+            <a href="تفسير آيات الأحكام/Latihan_Ujian_Tafsir_Ahkam_TK1_T1_SOAL_SAJA.pdf" target="_blank" class="act-btn act-pdf"><i data-lucide="file-text" style="width:15px;"></i> PDF Soal Saja</a>
+          </div>
+        </article>
+
+        <!-- 4. LUGHAH ARABIYAH (NAHWU & SHOROF) -->
+        <article class="glass-card">
+          <div>
+            <div class="card-top">
+              <span class="card-num">MADDAH 04</span>
+              <span class="card-ar">النحو والصرف</span>
+            </div>
+            <h3 class="card-title">4. Lughah Arabiyah (Nahwu &amp; Shorof)</h3>
+            <div class="card-tahdidan">
+              <strong>Nahwu — Dr. Ali Najjar:</strong> 5–61 <em>(jawab sesuai yg diminta)</em> · <strong>Dr. Husein Sulaiman:</strong> 67–112<br />
+              <strong>Shorof — Dr. Yasin Mahdi:</strong> 121–152 · <strong>Dr. Abdul Jalil:</strong> 153–185
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="النحو والصرف/Latihan_Ujian_Nahwu_Shorof_TK1_T1.html" class="act-btn act-web"><i data-lucide="globe" style="width:15px;"></i> Website + Kunci</a>
+            <a href="النحو والصرف/Latihan_Ujian_Nahwu_Shorof_TK1_T1_SOAL_SAJA.pdf" target="_blank" class="act-btn act-pdf"><i data-lucide="file-text" style="width:15px;"></i> PDF Soal Saja</a>
+          </div>
+        </article>
+
+        <!-- 5. BAHASA INGGRIS -->
+        <article class="glass-card">
+          <div>
+            <div class="card-top">
+              <span class="card-num" style="background:rgba(251,191,36,0.14);color:var(--gold);border-color:rgba(251,191,36,0.28);">MADDAH 05</span>
+              <span class="card-ar">اللغة الإنجليزية</span>
+            </div>
+            <h3 class="card-title">5. Bahasa Inggris</h3>
+            <div class="card-tahdidan">
+              <strong>Dr. Ibrahim Daniel:</strong> Belum ada tahdidan resmi.<br />
+              <strong style="color:var(--gold);">"Haqqul yaqin lulus ini mah rawr 🦁"</strong>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="act-btn act-web" style="background:rgba(251,191,36,0.18);color:var(--gold);border:1px solid rgba(251,191,36,0.35);cursor:default;">🔥 Haqqul Yaqin Lulus Ini Mah Rawr</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HASIL TERMIN SECTION (DIPERTAHANKAN!) -->
+    <section id="hasil-termin" class="hasil-section">
+      <div class="hasil-panel">
+        <div>
+          <h2 class="sec-title" style="font-size:1.55rem;margin-bottom:6px;">Hasil Termin <span class="gradient-text">(Tingkat 1 – 4)</span></h2>
+          <p class="sec-sub">Arsip hasil muqorror, rekap capaian studi, dan catatan perjalanan dari Tingkat 1 hingga Tingkat 4.</p>
+          <div class="hasil-badges">
+            <span class="tk-pill active">Tingkat 1 · Termin 1 (Aktif)</span>
+            <span class="tk-pill">Tingkat 2</span>
+            <span class="tk-pill">Tingkat 3</span>
+            <span class="tk-pill">Tingkat 4</span>
+          </div>
+        </div>
+        <a href="ringkasan.html" class="btn-primary" style="white-space:nowrap;">Buka Halaman Hasil Termin →</a>
+      </div>
+    </section>
+
+    <!-- MOTIVATION SECTION -->
+    <section id="motivasi">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" style="font-size:1.55rem;">Kata <span class="gradient-text">Penyemangat</span></h2>
+        </div>
+      </div>
+      <div class="motivation-grid">
+        <div class="motiv-card">
+          <p class="motiv-quote">"Kegagalan itu bukan akhir dari segalanya, tapi awal dari kesuksesan yang lebih besar. Teruslah bermimpi dan gapai cita-cita setinggi langit."</p>
+          <div class="motiv-author">— BJ Habibie</div>
+        </div>
+        <div class="motiv-card">
+          <p class="motiv-quote">"Disaat kita mulai tahu betapa mahalnya ilmu dan betapa susahnya mencari uang untuk membayar ilmu itu, dari situlah kita benar-benar mulai menghargai perjuangan orang tua kita."</p>
+          <div class="motiv-author">— Kemas Irfan Hamid</div>
+        </div>
+        <div class="motiv-card">
+          <p class="motiv-quote">"Alangkah ruginya waktu kita jika tidak menyebarluaskan ilmu yang kita dapatkan, karena seseorang sangat dikenang ketika ia menyebarkan ilmu yang bermanfaat."</p>
+          <div class="motiv-author">— Kemas Irfan Hamid</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    lucide.createIcons();
+    function hideLoader() {
+      const p = document.getElementById('preloader');
+      if (p) p.classList.add('hidden');
+    }
+    window.addEventListener('load', () => {
+      setTimeout(hideLoader, 1300);
+    });
+  </script>
+</body>
+</html>

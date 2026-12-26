@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة امتحان تاريخ التشريع الإسلامي — BISMILLAH NAJJAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a09;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --primary: #2dd4bf;
+      --gold: #fbbf24;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      padding-bottom: 92px;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(251, 191, 36, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.14) 0%, transparent 50%);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 16, 14, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kaf-logo {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #041d17; font-weight: 800; padding: 4px 10px; border-radius: 9px;
+      font-family: monospace; font-size: 0.85rem; text-decoration: none;
+    }
+    .brand-badge { background: rgba(251,191,36,0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.35); font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .brand-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06);
+      color: #fff; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #1c1608; border-color: var(--gold); }
+    .btn-gold:hover { color: #1c1608; filter: brightness(1.06); }
+    .timer-pill { background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-family: monospace; font-weight: 700; direction: ltr; color: var(--primary); }
+    .container { max-width: 1000px; margin: 22px auto 40px; padding: 0 14px; }
+    .scope-banner {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border); border-right: 4px solid var(--gold);
+      backdrop-filter: blur(18px); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem;
+    }
+    .scope-banner .id-note { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.82rem; color: var(--muted); direction: ltr; text-align: left; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1 1 240px; background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px); border-radius: 16px; padding: 13px 16px; cursor: pointer;
+      font-family: inherit; text-align: right; color: var(--ink); transition: 0.2s;
+    }
+    .tab-btn.active { border-color: var(--primary); background: rgba(45, 212, 191, 0.12); box-shadow: 0 8px 24px rgba(45,212,191,0.12); }
+    .tab-btn .t-title { font-size: 1rem; font-weight: 800; color: var(--primary); display: block; }
+    .tab-btn .t-sub { font-size: 0.8rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .exam-sheet {
+      background: linear-gradient(155deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border); backdrop-filter: blur(22px);
+      border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .azhar-header { border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; overflow-x: auto; margin-bottom: 20px; background: rgba(0,0,0,0.25); }
+    .azhar-header table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .azhar-header th, .azhar-header td { border: 1px solid rgba(255,255,255,0.14); padding: 7px 10px; text-align: center; }
+    .azhar-header th { background: rgba(45,212,191,0.1); color: var(--primary); font-weight: 800; }
+    .azhar-banner { background: rgba(251,191,36,0.08); color: var(--gold); text-align: center; padding: 8px 12px; font-weight: 800; font-size: 0.96rem; border-top: 1px solid rgba(255,255,255,0.14); }
+    .bismillah { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .q-block { background: rgba(0,0,0,0.24); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.2rem; font-weight: 700; color: #fff; flex: 1 1 260px; }
+    .q-deg { white-space: nowrap; background: rgba(251,191,36,0.14); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); border-radius: 999px; padding: 2px 12px; font-size: 0.82rem; font-weight: 800; }
+    .subq-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .subq-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.14rem; font-weight: 700; color: #f8fafc; }
+    .practice-area {
+      width: 100%; min-height: 74px; border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 10px 14px; font-family: 'Cairo', 'Amiri', sans-serif; font-size: 0.94rem;
+      resize: vertical; background: rgba(0,0,0,0.32); color: #fff; margin-top: 10px;
+    }
+    .practice-area::placeholder { color: #64748b; }
+    .practice-area:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .ans-toggle { background: linear-gradient(135deg, var(--primary), #14b8a6); color: #04201a; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .id-toggle { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--glass-border); border-radius: 10px; padding: 7px 13px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .easy-box { background: rgba(251, 191, 36, 0.11); border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .easy-label { display: inline-block; background: var(--gold); color: #1c1608; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+    .easy-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.13rem; line-height: 1.9; color: #fef3c7; }
+    .easy-text ul { margin: 4px 0; padding-right: 20px; }
+    .answer-box { display: none; margin-top: 12px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.28); border-right: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px; }
+    .answer-box.open { display: block; }
+    .answer-label { display: inline-block; background: var(--primary); color: #04201a; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .page-chip { display: inline-block; background: rgba(0,0,0,0.35); color: var(--primary); border: 1px solid rgba(45,212,191,0.3); font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-right: 6px; }
+    .answer-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.1rem; line-height: 1.9; color: #e2e8f0; }
+    .answer-text ul, .answer-text ol { margin: 6px 0; padding-right: 22px; }
+    .id-box { display: none; margin-top: 10px; background: rgba(0,0,0,0.32); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 11px 14px; direction: ltr; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; color: #cbd5e1; }
+    .id-box.open { display: block; }
+
+    .mobile-dock { display: none; }
+    @media (max-width: 720px) {
+      .topbar .controls { display: none; }
+      .exam-sheet { padding: 14px 12px; border-radius: 18px; }
+      .q-block { padding: 12px; }
+      .subq-card { padding: 12px; }
+      .mobile-dock {
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+        width: calc(100% - 24px); max-width: 440px; z-index: 900;
+        display: flex; justify-content: space-around; align-items: center; gap: 6px;
+        padding: 9px 10px; border-radius: 24px;
+        background: rgba(16, 23, 21, 0.62);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18);
+      }
+      .dock-btn {
+        background: transparent; border: none; color: #cbd5e1;
+        font-family: inherit; font-size: 0.72rem; font-weight: 700;
+        padding: 6px 10px; border-radius: 12px; cursor: pointer; text-decoration: none;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+      }
+      .dock-btn.accent { color: var(--primary); background: rgba(45,212,191,0.12); }
+      .dock-btn.gold { color: var(--gold); }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="brand">
+    <a href="../index.html" class="kaf-logo">KAF</a>
+    <a href="../index.html" class="btn">← بوابة BISMILLAH NAJJAH</a>
+    <span class="brand-badge">محاكاة الامتحان ١٠٠٪</span>
+    <div>
+      <div class="brand-title">تدريبات امتحان: تاريخ التشريع الإسلامي (كود ١٢١٨)</div>
+      <div class="brand-sub">Dr. Hasan (Hal. 17–142) & Dr. Ahmad Sya'ban (Hal. 395–Akhir)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="timer-pill" id="timerDisplay">02:00:00</div>
+    <button class="btn" onclick="toggleTimer()" id="timerBtn">▶ بدء المؤقت</button>
+    <button class="btn btn-gold" onclick="toggleAllAnswers()" id="toggleAllBtn">👁️ إظهار كل الإجابات</button>
+  </div>
+</header>
+
+<nav class="mobile-dock" aria-label="Mobile Glass Backdoor">
+  <a href="../index.html" class="dock-btn"><span>🏠</span><span>Portal</span></a>
+  <button class="dock-btn accent" onclick="toggleTimer()" id="mobTimerBtn"><span>⏱️</span><span id="mobTimerTxt">02:00</span></button>
+  <button class="dock-btn gold" onclick="toggleAllAnswers()" id="mobAnsBtn"><span>👁️</span><span>الإجابات</span></button>
+</nav>
+
+<main class="container">
+  <div class="scope-banner">
+    <div><strong>التحديد المقرر:</strong> قسم د. حسن (ص ١٧–١٤٢) + قسم د. أحمد شعبان (ص ٣٩٥–نهاية الكتاب)</div>
+    <div class="id-note"><strong>Tips:</strong> Tulis jawaban Anda dulu atau klik <em>"عرض الإجابة"</em> untuk melihat versi <strong>Mudah Dihafal (Kuning)</strong> &amp; versi <strong>Kitab (Teal)</strong>.</div>
+  </div>
+  <div class="tabs" id="tabsBar"></div>
+  <div id="examContainer"></div>
+</main>
+<script>
+const EXAMS = [
+  {
+    title: "النموذج الأول — محاكاة ورقة الامتحان الرسمية",
+    term: "تدريب امتحانات الفصل الدراسي الأول",
+    questions: [
+      {
+        id: "m1-q1",
+        type: "essay",
+        header: "السؤال الأول:",
+        degree: "٢٥ درجة",
+        prompt: "عرِّف التشريع السماوي، والتشريع الوضعي، مع بيان الفرق بينهما إجمالًا (اذكر خمسة فروق على الأقل).",
+        pageRef: "ص ٥٥ – ٦٨",
+        easyHtml: `
+          <ul>
+            <li><strong>التشريع السماوي:</strong> هو ما أنزله الله على رسوله ﷺ لتنظيم أمور العباد في الدنيا والآخرة.</li>
+            <li><strong>التشريع الوضعي:</strong> هو ما يضعه البشر من قوانين بأي طريقة كانت.</li>
+            <li><strong>٥ فروق سهلة الحفظ:</strong>
+              (١) <strong>المصدر:</strong> السماوي من الله العادل، والوضعي من البشر المعرّض للخطأ.
+              (٢) <strong>الجزاء:</strong> السماوي في الدنيا والآخرة، والوضعي في الدنيا فقط.
+              (٣) <strong>الالتزام:</strong> السماوي يُطاع طوعًا بدافع الدين، والوضعي يُخالف عند غياب الرقابة.
+              (٤) <strong>الأخلاق:</strong> السماوي يهتم بالأخلاق، والوضعي يفصلها عن القانون.
+              (٥) <strong>الشمول:</strong> السماوي عام لكل زمان ومكان، والوضعي خاص ببيئة وزمن معين.
+            </li>
+          </ul>
+        `,
+        answerHtml: `
+          <ul>
+            <li><strong>تعريف التشريع السماوي:</strong> هو ذلك التشريع الذي أنزله الله على رسوله ﷺ لتنتظم به أمور العباد في دنياهم وأخراهم.</li>
+            <li><strong>تعريف التشريع الوضعي:</strong> هو التشريع الذي يُوضَع من قِبل البشر، أيًّا كانت الطريقة التي يُوضَع بها.</li>
+            <li><strong>الفرق بينهما إجمالًا (من الفروق السبعة في الكتاب):</strong>
+              <ol>
+                <li><strong>المصدر:</strong> السماوي مصدره وحي الله المنزّه عن الهوى والنقص، أما الوضعي فمصدره البشر المعرّضون للهوى والجهل والخطأ.</li>
+                <li><strong>الجزاء:</strong> السماوي جزاؤه مزدوج (دنيوي وأخروي)، بينما الوضعي جزاؤه دنيوي مادي فقط.</li>
+                <li><strong>الهيبة والالتزام:</strong> السماوي له هيبة دينية تُلزم الناس طوعًا (كتحريم الخمر)، أما الوضعي فتضعف هيبته إذا غابت الرقابة (كفشل قانون تحريم الخمر في أمريكا).</li>
+                <li><strong>الأخلاق:</strong> السماوي يربط القانون بالأخلاق ربطًا وثيقًا، بينما الوضعي يهمل القيم الأخلاقية الخاصة ما لم تضر النظام العام.</li>
+                <li><strong>الموضوع والعموم:</strong> السماوي ينظم علاقة الإنسان بربه وبنفسه وبغيره وهو صالح لكل زمان ومكان، أما الوضعي فينظم علاقة الفرد بغيره فقط ومرتبط ببيئة وزمن محدودين.</li>
+              </ol>
+            </li>
+          </ul>
+        `,
+        idHelp: "Definisi wajib hafal (Hal. 55): Samawi = hukum dari Allah kepada Rasul-Nya untuk dunia & akhirat; Wadh'i = hukum buatan manusia. Sebutkan minimal 5 dari 7 perbedaan (Sumber, Sanksi dunia-akhirat, Wibawa/Ketaatan, Akhlak, Objek pengaturan, Universalitas/Keabadian, Kelengkapan cabang)."
+      },
+      {
+        id: "m1-q2",
+        type: "tf",
+        header: "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:",
+        degree: "٢٥ درجة",
+        items: [
+          {
+            id: "m1-tf1",
+            statement: "١- أحكام الشريعة الإسلامية جزء من الشرائع السابقة.",
+            pageRef: "ص ٢٩ – ٣٢",
+            easyHtml: `<strong>خطأ:</strong> الشريعة الإسلامية مستقلة عن الشرائع السابقة وناسخة لها في الجملة، وليست جزءًا منها.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> الشريعة الإسلامية شريعة مستقلة ناسخة لما قبلها من الشرائع على سبيل الإجمال، وليست جزءًا منها؛ وإنما تشترك معها في أصول العقيدة وكليات التشريع.`,
+            idHelp: "Salah. Syariat Islam bukan bagian dari syariat terdahulu, melainkan syariat yang independen (mustaqillah) dan menasakh syariat sebelumnya secara global, hanya bersekutu pada pokok akidah & prinsip umum."
+          },
+          {
+            id: "m1-tf2",
+            statement: "٢- الشريعة الإسلامية مأخوذة من القانون الروماني؛ لأن الرسول ﷺ كان يحفظ القانون الروماني.",
+            pageRef: "ص ٣٣ – ٥٤",
+            easyHtml: `<strong>خطأ:</strong> الشريعة مصدرها الوحي لا القانون الروماني؛ لأن النبي ﷺ كان أميًّا لم يقرأ ولم يتصل بمدارس الرومان.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> الشريعة الإسلامية ربانية المصدر، نزلت بالوحي على النبي ﷺ، ولم تُؤخذ من القانون الروماني؛ لأن الرسول ﷺ كان أميًّا لا يقرأ ولا يكتب ولم يتصل بمدارس القانون الروماني في بيروت أو القسطنطينية.`,
+            idHelp: "Salah. Syariat Islam bersumber dari wahyu Allah, bukan Hukum Romawi. Nabi ﷺ adalah seorang ummi (tidak membaca/menulis) dan tidak pernah belajar di sekolah hukum Romawi."
+          },
+          {
+            id: "m1-tf3",
+            statement: "٣- اهتم التشريع في العهد المكي بغرس العقيدة الصحيحة في النفوس، والبعد عن تقرير الأحكام العملية إلا ما له صلة بالعقيدة.",
+            pageRef: "ص ١٣٥ – ١٣٦",
+            easyHtml: `<strong>صح:</strong> ركّز العهد المكي على غرس العقيدة والتوحيد، ولم ينزل فيه من الأحكام العملية إلا ما يتصل بالعقيدة.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> ركز التشريع المكي على التوحيد ونبذ الشرك والتفكر وضرب الأمثال والقصص، وابتعد عن الأحكام العملية التفصيلية إلا ما يتصل بالعقيدة كتحريم الميتة والدم.`,
+            idHelp: "Benar. Pada periode Makkah, tasyri' fokus menanamkan akidah dan tauhid serta menjauhi hukum amaliyah rinci kecuali yang terkait langsung dengan akidah."
+          },
+          {
+            id: "m1-tf4",
+            statement: "٤- دُوِّنت السنة النبوية كاملةً في صحفٍ رسميةٍ في عهد النبي ﷺ كما دُوِّن القرآن الكريم منذ البداية.",
+            pageRef: "ص ١٣٩ – ١٤٠، ٤١٤",
+            easyHtml: `<strong>خطأ:</strong> القرآن كُتب رسميًا في عهد النبي ﷺ، أما السنة فاعتمدت على الحفظ في البداية خوفًا من اختلاطها بالقرآن.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> القرآن الكريم اتُّخذ له كتبة وحي منذ نزوله، أما السنة النبوية فلم تُدوَّن رسميًا في عهد النبي ﷺ، بل نهى النبي ﷺ أولًا عن كتابتها خشية اختلاطها بالقرآن، ثم أذن بالكتابة الفردية لبعض الصحابة.`,
+            idHelp: "Salah. Al-Qur'an ditulis oleh para penulis wahyu sejak awal, sedangkan Sunnah tidak dikodifikasi secara resmi di masa Nabi ﷺ (bahkan awalnya dilarang agar tidak tercampur Al-Qur'an, lalu diizinkan penulisan personal)."
+          },
+          {
+            id: "m1-tf5",
+            statement: "٥- الاستصحاب هو آخر الأدلة التي يلجأ إليها المجتهد عند الفتوى إذا لم يجد الحكم في الكتاب والسنة والإجماع والقياس.",
+            pageRef: "ص ٤٦٦",
+            easyHtml: `<strong>صح:</strong> الاستصحاب هو آخر دليل يرجع إليه المجتهد بعد البحث في القرآن والسنة والإجماع والقياس.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> يُعد الاستصحاب آخر مدار الفتوى؛ يبحث المفتي أولًا في الكتاب ثم السنة ثم الإجماع ثم القياس، فإن لم يجد الحكم أخذ باستصحاب الحال في النفي والإثبات.`,
+            idHelp: "Benar. Istishhab adalah dalil terakhir yang dirujuk mujtahid ketika tidak menemukan hukum dalam Al-Qur'an, Sunnah, Ijma', dan Qiyas."
+          }
+        ]
+      },
+      {
+        id: "m1-q3",
+        type: "essay",
+        header: "السؤال الثالث:",
+        degree: "٢٥ درجة",
+        prompt: "ارتكز التشريع الإسلامي على أسسٍ تحفظ مصالح العباد وتُدرِّجهم في التكاليف؛ بيِّن المقصود بحفظ مصالح العباد (الضرورات الخمس وترتيبها عند المعارضة)، ثم اذكر مراحل تحريم الخمر الأربعة في إطار التدرج في التشريع.",
+        pageRef: "ص ٦٩ – ٧٣، ٩٣ – ٩٤",
+        easyHtml: `
+          <ul>
+            <li><strong>حفظ المصالح والضرورات الخمس:</strong> جلب المنافع ودفع المفاسد بحفظ خمسة أصول، وتُرتب عند التعارض هكذا: <strong>(١) الدين ← (٢) النفس ← (٣) النسب ← (٤) العقل ← (٥) المال</strong>.</li>
+            <li><strong>مراحل تحريم الخمر الأربع:</strong>
+              (١) الإشارة إلى أن السكر غير الرزق الحسن [النحل: ٦٧].
+              (٢) بيان أن إثمها أكبر من نفعها [البقرة: ٢١٩].
+              (٣) تحريمها وقت الصلاة فقط [النساء: ٤٣].
+              (٤) تحريمها تحريمًا قاطعًا نهائيًا: ﴿فَاجْتَنِبُوهُ﴾ [المائدة: ٩٠].
+            </li>
+          </ul>
+        `,
+        answerHtml: `
+          <ul>
+            <li><strong>أولًا: حفظ مصالح العباد والضرورات الخمس (ص ٧٢–٧٣):</strong>
+              يقصد به جلب المنافع للعباد ودفع المفاسد عنهم. وقد اتفق العلماء (كما نقله الغزالي والشاطبي بالاستقراء) على أن مقصود الشرع حفظ <strong>الضرورات الخمس</strong>، وترتيبها عند المعارضة (كما قرره ابن أمير الحاج):
+              <br><strong>١. حفظ الدين</strong> (الغاية الكبرى للخلق) ← <strong>٢. حفظ النفس</strong> (بها تقوم العبادة) ← <strong>٣. حفظ النسب</strong> (حفظ بقاء النسل) ← <strong>٤. حفظ العقل</strong> (مناط التكليف) ← <strong>٥. حفظ المال</strong> (قوام المعاش).
+            </li>
+            <li><strong>ثانيًا: المراحل الأربع لتحريم الخمر (ص ٩٣–٩٤):</strong>
+              <ol>
+                <li><strong>المرحلة الأولى (التنبيه الضمني):</strong> المقابلة بين السكر والرزق الحسن في قوله تعالى: ﴿تَتَّخِذُونَ مِنْهُ سَكَرًا وَرِزْقًا حَسَنًا﴾ [النحل: ٦٧].</li>
+                <li><strong>المرحلة الثانية (الموازنة العقلية):</strong> بيان أن إثمها أكبر من نفعها في قوله تعالى: ﴿قُلْ فِيهِمَا إِثْمٌ كَبِيرٌ وَمَنَافِعُ لِلنَّاسِ وَإِثْمُهُمَا أَكْبَرُ مِنْ نَفْعِهِمَا﴾ [البقرة: ٢١٩].</li>
+                <li><strong>المرحلة الثالثة (التحريم الجزئي عند الصلاة):</strong> النهي عن قربان الصلاة حال السكر في قوله تعالى: ﴿لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى﴾ [النساء: ٤٣].</li>
+                <li><strong>المرحلة الرابعة (التحريم القطعي المطلق):</strong> الأمر الصريح باجتنابها نهائيًا في قوله تعالى: ﴿إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ... رِجْسٌ... فَاجْتَنِبُوهُ﴾ [المائدة: ٩٠].</li>
+              </ol>
+            </li>
+          </ul>
+        `,
+        idHelp: "Bagian 1: Jelaskan maksud menjaga maslahat hamba + 5 Dharurat Khams dan urutan prioritasnya saat berbenturan (Agama -> Jiwa -> Nasab -> Akal -> Harta). Bagian 2: Sebutkan 4 tahap pengharaman khamr beserta inti ayatnya (An-Nahl 67, Al-Baqarah 219, An-Nisa 43, Al-Ma'idah 90)."
+      },
+      {
+        id: "m1-q4",
+        type: "subquestions",
+        header: "السؤال الرابع: أجب عما يلي:",
+        degree: "٢٥ درجة",
+        items: [
+          {
+            id: "m1-sq1",
+            prompt: "١- للقياس الصحيح أركان لابد من توافرها، اذكرها مع ضرب مثال تطبيقي لها.",
+            pageRef: "ص ٤٢٥ – ٤٢٦",
+            easyHtml: `<strong>أركان القياس أربعة:</strong> (١) <strong>الأصل</strong>: المقيس عليه كالخمر، (٢) <strong>الفرع</strong>: المقيس كالنبيذ، (٣) <strong>حكم الأصل</strong>: التحريم، (٤) <strong>العلة</strong>: الإسكار المشترك بينهما.`,
+            answerHtml: `
+              <strong>أركان القياس أربعة:</strong>
+              <ol>
+                <li><strong>الأصل (المقيس عليه):</strong> المسألة التي ورد فيها النص (مثل: الخمر).</li>
+                <li><strong>الفرع (المقيس):</strong> المسألة التي لم يرد فيها نص ولا إجماع ويُراد إلحاقها بالأصل (مثل: النبيذ المسكر).</li>
+                <li><strong>حكم الأصل:</strong> الحكم الشرعي الثابت للنص في الأصل (مثل: حرمة الخمر الثابتة بالقرآن).</li>
+                <li><strong>العلة:</strong> الوصف الجامع المشترك بين الأصل والفرع (مثل: الإسكار المذهب للعقل).</li>
+              </ol>
+            `,
+            idHelp: "4 Rukun Qiyas: Al-Ashl (Khamr), Al-Far' (Nabidz/minuman memabukkan lain), Hukm al-Ashl (Haram), Al-'Illah (Iskar/memabukkan)."
+          },
+          {
+            id: "m1-sq2",
+            prompt: "٢- المصلحة المرسلة هي مصلحة اعتبرها الشارع ونص عليها مع اندراجها تحت مقاصد الشرع ومقاصده الكلية. <strong>(صحح هذه العبارة)</strong>",
+            pageRef: "ص ٤٣٧ – ٤٣٨",
+            easyHtml: `<strong>التصحيح:</strong> المصلحة المرسلة هي مصلحة <strong>لم يرد دليل خاص باعتبارها ولا بإلغائها</strong>، لكنها تتفق مع مقاصد الشرع العامة.`,
+            answerHtml: `
+              <strong>التصحيح:</strong> المصلحة المرسلة هي مصلحة <strong>لم يرد دليل خاص من الشارع باعتبارها ولا بإلغائها (لم يشهد لها أصل خاص بالاعتبار أو الإلغاء)</strong>، مع اندراجها تحت مقاصد الشرع وقواعده العامة الكلية.
+            `,
+            idHelp: "Koreksi: Maslahah Mursalah adalah maslahat yang TIDAK ada dalil khusus yang mengakuinya maupun membatalkannya (bukan 'i'tabaraha asy-syari' wa nashsha 'alaiha'), namun masuk di bawah maqasid syariah umum."
+          },
+          {
+            id: "m1-sq3",
+            prompt: "٣- للعرف شروط حتى يُعتبر ويكون دليلًا شرعيًا، اذكرها مع ضرب مثال لذلك.",
+            pageRef: "ص ٤٥١ – ٤٥٤",
+            easyHtml: `<strong>شروط العرف أربعة:</strong> (١) ألا يخالف نصًا شرعيًا، (٢) أن يكون عامًا منتشرًا، (٣) أن يكون سابقًا على العقد ومستمرًا، (٤) ألا يتفق الطرفان على خلافه.<br><strong>مثال:</strong> تقسيم المهر إلى معجل ومؤجل.`,
+            answerHtml: `
+              <strong>شروط اعتبار العرف أربعة:</strong>
+              <ol>
+                <li>أن يكون عرفًا صحيحًا <strong>لا يخالف نصًا شرعيًا</strong> (من الكتاب أو السنة أو الإجماع أو القياس).</li>
+                <li>أن يكون العرف <strong>عامًا مطردًا أو غالبًا</strong> في العمل بين الناس.</li>
+                <li>أن يكون <strong>سابقًا على التصرف</strong> ومستمرًا إلى وقت حدوثه (فلا عبرة بالعرف الطارئ بعد العقد).</li>
+                <li><strong>ألا يوجد قول أو فعل</strong> من المتعاقدين يفيد عكس ما يقتضيه العرف.</li>
+              </ol>
+              <strong>المثال:</strong> تعارف الناس على تقسيم المهر إلى معجل ومؤجل، أو تعارفهم على بيع المعاطاة، أو إثبات التجار للديون في دفاترهم الخاصة.
+            `,
+            idHelp: "4 Syarat 'Urf: (1) Tidak bertentangan dengan nash/ijma'/qiyas, (2) Berlaku umum/dominan (muttharidan/ghaliban), (3) Sudah ada sebelum transaksi terjadi, (4) Tidak ada kesepakatan/ucapan pihak yang menyelisihi adat tsb. Contoh: pembagian mahar tunai & tangguh."
+          },
+          {
+            id: "m1-sq4",
+            prompt: "٤- هل الإجماع السكوتي يُعد حجة شرعية عند الأصوليين؟ وضح ذلك بإيجاز.",
+            pageRef: "ص ٤٢٠ – ٤٢١",
+            easyHtml: `<strong>في الإجماع السكوتي ثلاثة أقوال:</strong> (١) إجماع وحجة قطعية، (٢) حجة ظنية لا إجماع، (٣) ليس بإجماع ولا حجة؛ لأن السكوت قد يكون لخوف أو حياء لا لموافقة.`,
+            answerHtml: `
+              <strong>اختلف الأصوليون في حجية الإجماع السكوتي على ثلاثة أقوال:</strong>
+              <ul>
+                <li><strong>القول الأول:</strong> هو إجماع وحجة قطعية كالإجماع الصريح (مذهب الحنفية وبعض الشافعية).</li>
+                <li><strong>القول الثاني:</strong> هو حجة ظنية لكنه لا يُسمى إجماعًا (نُسب للشافعي في رواية والكرخي).</li>
+                <li><strong>القول الثالث:</strong> ليس بإجماع ولا يُعد حجة شرعية؛ لاحتمال أن يكون السكوت لهيبة أو لعدم الرؤية بالإنكار في المسائل الاجتهادية (مذهب المالكية وبعض المعتزلة).</li>
+              </ul>
+            `,
+            idHelp: "Ijma' Sukuti diperselisihkan dalam 3 pendapat: (1) Ijma' & hujjah qath'iyyah, (2) Hujjah zhanniyah tapi bukan ijma', (3) Bukan ijma' & bukan hujjah karena diam bisa disebabkan banyak kemungkinan."
+          },
+          {
+            id: "m1-sq5",
+            prompt: "٥- ما المقصود بشرع من قبلنا؟ وما القسم المتفق على عدم حجيته منه، وما الراجح في القسم الثابت بالكتاب والسنة؟",
+            pageRef: "ص ٤٥٥ – ٤٥٩",
+            easyHtml: `<strong>شرع من قبلنا:</strong> هو الأحكام التي أنزلها الله للأمم السابقة.<br><strong>لا يُحتج به:</strong> ما نُقل في كتبهم المحرّفة.<br><strong>الثابت في القرآن والسنة:</strong> الراجح عند الجمهور أنه <strong>شرع لنا</strong> ما لم يُنسخ.`,
+            answerHtml: `
+              <ul>
+                <li><strong>المقصود بشرع من قبلنا:</strong> الأحكام التي شرعها الله عز وجل للأمم السابقة وأنزلها على أنبيائهم لتكون منهجًا لهم.</li>
+                <li><strong>القسم المتفق على عدم حجيته:</strong> ما نُقل إلينا في كتب أهل تلك الشرائع أو على ألسنة أتباعها؛ لدخول التحريف فيها وعدم الوثوق بنقلهم.</li>
+                <li><strong>القسم الثابت بالقرآن والسنة الصحيحة:</strong> اختلف فيه الأصوليون، و<strong>الراجح عند الجمهور</strong> (الحنفية والمالكية وأكثر الحنابلة) أنه <strong>شرع لنا</strong> ما لم يقم دليل على نسخه في شريعتنا.</li>
+              </ul>
+            `,
+            idHelp: "Syar'u man qablana = hukum syariat umat terdahulu. Yang diambil dari kitab mereka/ucapan pengikutnya sepakat TIDAK hujjah (karena tahrif). Yang diriwayatkan Al-Qur'an/Sunnah tanpa ada naskh, menurut jumhur (pendapat rajih) berlaku sebagai syariat kita."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: "النموذج الثاني — تغطية شاملة لبقية التحديد",
+    term: "تدريب شامل لبقية المقرر المحدد",
+    questions: [
+      {
+        id: "m2-q1",
+        type: "essay",
+        header: "السؤال الأول:",
+        degree: "٢٥ درجة",
+        prompt: "عرِّف الفقه في اللغة والاصطلاح، وعرِّف الشريعة في اللغة والاصطلاح، ثم بيِّن الفروق الثلاثة بين الفقه والشريعة.",
+        pageRef: "ص ١٧ – ٢٨",
+        easyHtml: `
+          <ul>
+            <li><strong>الفقه:</strong> لغةً الفهم، واصطلاحًا: العلم بالأحكام الشرعية العملية من أدلتها التفصيلية.</li>
+            <li><strong>الشريعة:</strong> لغةً مورد الماء أو الطريق المستقيم، واصطلاحًا: ما شرعه الله لعباده من عقيدة وعمل وأخلاق.</li>
+            <li><strong>الفروق الثلاثة:</strong>
+              (١) الشريعة أعمّ من الفقه،
+              (٢) الشريعة ثابتة والفقه الاجتهادي يتغير،
+              (٣) الشريعة معصومة والفقه قد يخطئ ويصيب.
+            </li>
+          </ul>
+        `,
+        answerHtml: `
+          <ul>
+            <li><strong>الفقه لغةً:</strong> الفهم مطلقًا (وقيل: فهم الأشياء الدقيقة).</li>
+            <li><strong>الفقه اصطلاحًا:</strong> العلم بالأحكام الشرعية العملية المكتسب من أدلتها التفصيلية.</li>
+            <li><strong>الشريعة لغةً:</strong> مورد الماء الجاري، أو الطريقة المستقيمة.</li>
+            <li><strong>الشريعة اصطلاحًا:</strong> ما شرعه الله لعباده من الأحكام التي جاء بها نبي من الأنبياء، سواء أكانت متعلقة بالعقيدة أم بالعمل أم بالأخلاق.</li>
+            <li><strong>الفروق الثلاثة بين الشريعة والفقه:</strong>
+              <ol>
+                <li><strong>من حيث العموم والخصوص:</strong> الشريعة أعم من الفقه؛ لأنها تشمل الاعتقادية والعملية والأخلاقية، بينما الفقه يختص بالأحكام العملية فقط.</li>
+                <li><strong>من حيث الثبات والتغير:</strong> أحكام الشريعة المنصوصة ثابتة لا تتغير بتغير الزمان والمكان، أما الاجتهادات الفقهية الظنية فتتغير بتغير العرف والزمان والمصلحة.</li>
+                <li><strong>من حيث العصمة:</strong> الشريعة معصومة من الخطأ لأنها وحي إلهي، أما الفقه (بمعنى فهم المجتهد) فغير معصوم، يقبل الخطأ والصواب.</li>
+              </ol>
+            </li>
+          </ul>
+        `,
+        idHelp: "Definisi Fikih (bahasa: paham; istilah: ilmu tentang hukum syar'i amali dari dalil terperinci) & Syariat (bahasa: sumber air/jalan lurus; istilah: seluruh hukum Allah mencakup akidah, amal, akhlak). 3 Perbedaan: (1) Syariat lebih umum, (2) Syariat tetap, fikih ijtihadi bisa berubah, (3) Syariat maksum, fikih ijtihadi mungkin salah."
+      },
+      {
+        id: "m2-q2",
+        type: "tf",
+        header: "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:",
+        degree: "٢٥ درجة",
+        items: [
+          {
+            id: "m2-tf1",
+            statement: "١- يشمل الفقه الإسلامي في الاصطلاح المتأخر للفقهاء الأحكام الاعتقادية والعملية والأخلاقية معًا.",
+            pageRef: "ص ١٨ – ٢١",
+            easyHtml: `<strong>خطأ:</strong> الفقه في الاصطلاح المتأخر يختص بالأحكام العملية فقط، لا العقيدة والأخلاق.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> في الاصطلاح المتأخر للفقهاء استقر الفقه على اختصاصه بـ<strong>الأحكام الشرعية العملية</strong> فقط المكتسبة من أدلتها التفصيلية، أما الشمول لجميع الأحكام فهو معنى الشريعة أو الفقه الأكبر قديمًا.`,
+            idHelp: "Salah. Dalam istilah muta'akhkhirin, fikih khusus membahas hukum syar'i amali (praktis), bukan akidah atau akhlak."
+          },
+          {
+            id: "m2-tf2",
+            statement: "٢- من أدلة بطلان شبهة تأثر الشريعة بالقانون الروماني أن الفقه الإسلامي يرتبط بالوحي والأخلاق والدين، بخلاف القانون الروماني الوثني الطبقي.",
+            pageRef: "ص ٣٣ – ٥٤",
+            easyHtml: `<strong>صح:</strong> الشريعة مصدرها الوحي وتقوم على الأخلاق والمساواة، بعكس القانون الروماني الوثني الطبقي.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> فالشريعة الإسلامية ربانية المصدر تساوي بين البشر وتقوم على الأخلاق والدين، بينما القانون الروماني قانون بشري وثني يقوم على الطبقية والتفرقة بين الأحرار والعبيد.`,
+            idHelp: "Benar. Syariat Islam bersumber dari wahyu, menjunjung kesetaraan dan akhlak, berbeda total dengan hukum Romawi yang buatan manusia, pagan, dan diskriminatif."
+          },
+          {
+            id: "m2-tf3",
+            statement: "٣- أقرَّ الإسلام نظام القصاص الذي كان عند العرب في الجاهلية كما هو دون تعديل، فجعله شاملًا لجميع أفراد قبيلة الجاني.",
+            pageRef: "ص ١٢٦",
+            easyHtml: `<strong>خطأ:</strong> أقرّ الإسلام القصاص لكنه قصره على الجاني وحده، ومنع معاقبة قبيلته معه.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> أقرّ الإسلام أصل القصاص، ولكنه عدّله و<strong>قصره على الجاني وحده</strong> دون غيره من أفراد قبيلته؛ عملًا بمبدأ الشريعة العام: ألا تزر وازرة وزر أخرى.`,
+            idHelp: "Salah. Islam memang mengakui prinsip qishash, tetapi membatasinya hanya pada pelaku kejahatan itu sendiri, bukan seluruh anggota sukunya seperti di masa Jahiliyah."
+          },
+          {
+            id: "m2-tf4",
+            statement: "٤- التشريع المدني يُعد امتدادًا للتشريع المكي وبُني على قواعده وأسسه.",
+            pageRef: "ص ١٣٨",
+            easyHtml: `<strong>صح:</strong> التشريع المدني مكمل للمكي ومبني على قواعده لأن الرسول واحد والأمة واحدة.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> التشريع المكي والمدني تشريع لأمة واحدة جاء به نبي واحد، فلا يمكن الفصل بينهما، والتشريع المدني امتداد للمكي وبُني على قواعده وأسسه.`,
+            idHelp: "Benar. Tasyri' Madani adalah kelanjutan dari Tasyri' Makki dan dibangun di atas fondasi yang telah diletakkan di periode Makkah."
+          },
+          {
+            id: "m2-tf5",
+            statement: "٥- اتفق الأصوليون على أن قول الصحابي حجة شرعية مقدمة على القياس مطلقًا دون خلاف.",
+            pageRef: "ص ٤٦١ – ٤٦٤",
+            easyHtml: `<strong>خطأ:</strong> اختلف الأصوليون في قول الصحابي على ثلاثة أقوال، والراجح أنه ليس بحجة ملزمة على المجتهدين.`,
+            answerHtml: `<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>.<br><strong>الإجابة الصحيحة الموافقة للكتاب:</strong> اختلف الأصوليون في حجية قول الصحابي على ثلاثة أقوال (مُثبتٍ مقدمٍ على القياس، ومُقيّدٍ بانضمام القياس، ومانعٍ)، والراجح عند المؤلف موافقةً للجمهور عدم حجيته على المجتهدين بعده.`,
+            idHelp: "Salah. Ulama ushul berbeda pendapat dalam 3 mazhab soal kehujjahan Qaul Shahabi; pendapat rajih penulis (sesuai jumhur) adalah bukan hujjah yang mengikat."
+          }
+        ]
+      },
+      {
+        id: "m2-q3",
+        type: "essay",
+        header: "السؤال الثالث:",
+        degree: "٢٥ درجة",
+        prompt: "تكلَّم عن مراحل التشريع في عصر الرسول ﷺ (المرحلة المكية والمرحلة المدنية)، موضحًا مدة كل مرحلة، واتجاه التشريع في كل منهما، وسبب اتجاه التشريع المدني إلى تقرير الأحكام العملية، مع ذكر خصائص التشريع في عصر النبوة إجمالًا.",
+        pageRef: "ص ١٣٥ – ١٤٢",
+        easyHtml: `
+          <ul>
+            <li><strong>المرحلة المكية (~١٣ سنة):</strong> اهتمت بالعقيدة والتوحيد والقصص والعبرة دون الأحكام العملية المفصلة.</li>
+            <li><strong>المرحلة المدنية (١٠ سنوات):</strong> نزلت فيها الأحكام العملية (عبادات، معاملات، حدود، جهاد) لسبَبَين: (١) قيام الدولة الإسلامية وحاجتها للنظام، (٢) تهيؤ نفوس المسلمين لها.</li>
+            <li><strong>خصائص التشريع في عصر الرسول ﷺ (٤):</strong> (١) وحدة المصدر (الوحي)، (٢) اكتمال الأصول والقواعد، (٣) وحدة المرجع (النبي ﷺ)، (٤) واقعية المسائل لا الافتراض.</li>
+          </ul>
+        `,
+        answerHtml: `
+          <ul>
+            <li><strong>المرحلة المكية (نحو ١٣ سنة: ٣ سرية + ٧ إلى ١٠ جهرية):</strong> اهتمت بغرس العقيدة الصحيحة وتوحيد الله ونبذ الشرك، والدعوة إلى التفكر وضرب الأمثال والقصص للعبرة، وابتعدت عن الأحكام العملية التفصيلية إلا ما اتصل بالعقيدة.</li>
+            <li><strong>المرحلة المدنية (١٠ سنوات كاملة):</strong> اتجهت إلى تنظيم حياة الناس بإنزال الأحكام العملية (العبادات، المعاملات، الجهاد، الحدود، المواريث، الزواج والطلاق، القضاء) منجّمة حسب حاجة الناس.</li>
+            <li><strong>سبب اتجاه التشريع المدني إلى الأحكام العملية (أمران):</strong>
+              <ol>
+                <li>قيام الدولة الإسلامية بالمدينة وحاجتها الماسة إلى نظم وقواعد تضبط العلاقات الداخلية والخارجية.</li>
+                <li>أصبح المسلمون مهيئين نفسيًا وعقديًا لتلقي هذه التكاليف العملية.</li>
+              </ol>
+            </li>
+            <li><strong>خصائص التشريع في عصر الرسول ﷺ (أربع خصائص، ص ١٤١–١٤٢):</strong>
+              (١) وحدة المصدر (الوحي: القرآن والسنة)؛ (٢) اكتمال التشريع (اكتمال الأصول والقواعد لا الفروع غير المتناهية)؛ (٣) وحدة المرجع (الرجوع للرسول ﷺ في الفتوى)؛ (٤) واقعية المسائل والبعد عن الافتراض الفقهي.
+            </li>
+          </ul>
+        `,
+        idHelp: "Sebutkan fase Makkiyah (~13 thn, fokus akidah & tauhid) dan fase Madaniyah (10 thn, hukum amaliyah lengkap), 2 alasan turunnya hukum amaliyah di Madinah (berdirinya negara Islam + kesiapan iman umat), dan 4 ciri tasyri' masa Rasul (satu sumber wahyu, sempurnanya pokok/kaidah, satu rujukan Nabi, kasus riil bukan fiktif)."
+      },
+      {
+        id: "m2-q4",
+        type: "subquestions",
+        header: "السؤال الرابع: أجب عما يلي:",
+        degree: "٢٥ درجة",
+        items: [
+          {
+            id: "m2-sq1",
+            prompt: "١- اذكر أوجه الإعجاز في القرآن الكريم بإيجاز، مع بيان دلالته على الأحكام الشرعية.",
+            pageRef: "ص ٤٠٢ – ٤٠٧",
+            easyHtml: `<strong>أوجه الإعجاز (٤):</strong> (١) البلاغة والبيان، (٢) التشريع المحكم، (٣) الإخبار بالغيوب، (٤) خلوه من التناقض.<br><strong>دلالته:</strong> كله قطعي الثبوت، أما دلالته فمنها قطعي الدلالة ومنها ظني الدلالة.`,
+            answerHtml: `
+              <strong>أوجه الإعجاز في القرآن الكريم:</strong> (١) قوة أسلوبه وبلاغته وبيانه المعجز؛ (٢) إحاطته بالتشريع المحكم المتكامل؛ (٣) إخباره عن الغيوب الماضية والمستقبلية؛ (٤) انعدام التعارض والتناقض بين معانيه وأحكامه.<br>
+              <strong>دلالة القرآن على الأحكام:</strong> القرآن <strong>قطعي الثبوت</strong> كله بلا خلاف، أما دلالته على الأحكام فمنها <strong>قطعي الدلالة</strong> (لا يحتمل إلا معنى واحدًا)، ومنها <strong>ظني الدلالة</strong> (يحتمل أكثر من معنى).
+            `,
+            idHelp: "Segi kemukjizatan Al-Qur'an: (1) Bahasa & balaghah, (2) Kesempurnaan syariatnya, (3) Berita gaib masa lalu & depan, (4) Bebas kontradiksi. Dalalahnya: seluruhnya Qath'i ats-Tsubut, namun dari sisi makna ada Qath'i ad-Dalalah dan Zhanni ad-Dalalah."
+          },
+          {
+            id: "m2-sq2",
+            prompt: "٢- تنقسم السنة النبوية باعتبار سندها إلى أقسام؛ اذكرها مع التمثيل لكل قسم.",
+            pageRef: "ص ٤١٢ – ٤١٣",
+            easyHtml: `<strong>أقسام السنة ٣:</strong> (١) <strong>متواترة</strong> (رواها جمع يستحيل كذبهم كصفة الوضوء)، (٢) <strong>مشهورة</strong> (رواها واحد ثم تواترت عند التابعين كحديث النية)، (٣) <strong>آحاد</strong> (لم تبلغ التواتر).`,
+            answerHtml: `
+              <strong>تنقسم السنة باعتبار سندها إلى ثلاثة أقسام (عند الحنفية، ومثبتة إجمالًا عند الأصوليين):</strong>
+              <ol>
+                <li><strong>السنة المتواترة:</strong> ما رواه جمعٌ غفير يستحيل تواطؤهم على الكذب في كل طبقات السند (مثل: السنة الفعلية في صفة الوضوء والحج).</li>
+                <li><strong>السنة المشهورة:</strong> ما رواه عن النبي ﷺ واحد أو اثنان ثم تواتر في عصر التابعين (مثل حديث: «إنما الأعمال بالنيات»، وتحريم نكاح المرأة على عمتها أو خالتها).</li>
+                <li><strong>سنة الآحاد:</strong> ما رواه عدد لم يبلغ حد التواتر في عصر التابعين أو تابعيهم (مثل حديث: «لا يؤمن أحدكم حتى أكون أحب إليه من ولده ووالده والناس أجمعين»).</li>
+              </ol>
+            `,
+            idHelp: "3 Pembagian Sunnah dari sisi sanad: Mutawatir (diriwayatkan banyak orang mustahil dusta, cth tata cara wudhu/haji), Masyhur (ahad di masa Sahabat lalu mutawatir di masa Tabi'in, cth Innamal a'malu binniyat), Ahad (tidak mencapai derajat mutawatir)."
+          },
+          {
+            id: "m2-sq3",
+            prompt: "٣- عرِّف الاستحسان في الاصطلاح، واذكر ثلاثة من أنواعه بإيجاز.",
+            pageRef: "ص ٤٣١ – ٤٣٦",
+            easyHtml: `<strong>الاستحسان:</strong> العدول عن حكم القياس الظاهر إلى حكم أقوى منه لدليل شرعي.<br><strong>أنواعه:</strong> بالنص، بالإجماع، بالعرف، بالضرورة، وبالقياس الخفي.`,
+            answerHtml: `
+              <strong>الاستحسان اصطلاحًا:</strong> العدول بحكم المسألة عن نظائرها لدليل شرعي يقتضي ذلك، أو هو ترجيح قياس خفي على قياس جلي لدليل.<br>
+              <strong>من أنواعه:</strong> (١) الاستحسان بالنص؛ (٢) الاستحسان بالإجماع؛ (٣) الاستحسان بالعرف؛ (٤) الاستحسان بالضرورة؛ (٥) الاستحسان بالقياس الخفي.
+            `,
+            idHelp: "Istihsan: berpaling dari hukum qiyas jali (umum) kepada hukum lain yang lebih kuat karena dalil khusus/qiyas khafi. Jenisnya: dengan nash, ijma', 'urf, darurat, atau qiyas khafi."
+          },
+          {
+            id: "m2-sq4",
+            prompt: "٤- المصلحة الحاجية هي التي لا بد منها لقيام مصالح الدين والدنيا، وبفقدانها يختل نظام الحياة. <strong>(صحح هذه العبارة)</strong>",
+            pageRef: "ص ٤٣٨ – ٤٣٩",
+            easyHtml: `<strong>التصحيح:</strong> المذكور هو تعريف <strong>المصلحة الضرورية</strong>؛ أما <strong>الحاجية</strong> فهي ما يُحتاج إليه لرفع المشقة والتوسعة على الناس (كالرخص).`,
+            answerHtml: `
+              <strong>التصحيح:</strong> هذا هو تعريف <strong>المصلحة الضرورية</strong> (الضرورات الخمس). أما <strong>المصلحة الحاجية</strong> فهي التي يفتقر إليها للتوسعة ورفع الضيق والمشقة عن المكلفين، وإذا لم تُراعَ دخل الحرج دون أن يبلغ مبلغ الفساد العام (مثل الرخص).
+            `,
+            idHelp: "Koreksi: Itu definisi Maslahah Dharuriyah. Sedangkan Maslahah Hajiyah adalah hal yang dibutuhkan untuk kelonggaran dan mengangkat kesulitan (jika tidak ada timbul kesempitan, bukan kehancuran total tatanan hidup)."
+          },
+          {
+            id: "m2-sq5",
+            prompt: "٥- ما المقصود بسد الذرائع؟ واذكر أقسام الذرائع عند الإمام الشاطبي باعتبار مآلها.",
+            pageRef: "ص ٤٤٤ – ٤٤٦",
+            easyHtml: `<strong>سد الذرائع:</strong> منع الوسائل المباحة التي تؤدي إلى مفسدة.<br><strong>أقسام الشاطبي (٤):</strong> ما يؤدي للمفسدة (١) قطعيًا، (٢) نادرًا، (٣) غالبًا، (٤) كثيرًا دون غلبة الظن.`,
+            answerHtml: `
+              <strong>سد الذرائع (عند ابن القيم):</strong> منع كل وسيلة مباحة قُصد بها التوسل إلى مفسدة، أو لم يُقصد ولكن مفسدتها أرجح من مصلحتها.<br>
+              <strong>أقسام الذرائع عند الشاطبي أربعة:</strong>
+              <ol>
+                <li>ما يؤدي إلى المفسدة <strong>قطعيًا</strong> (كحفر بئر خلف باب دار في الظلام).</li>
+                <li>ما يؤدي إليها <strong>نادرًا</strong> (كحفر بئر في موضع لا يقع فيه أحد غالبًا — يبقى على الإباحة).</li>
+                <li>ما يؤدي إليها <strong>كثيرًا بغلبة الظن</strong> (كبيع السلاح في وقت الفتنة أو بيع العنب لمن يعصره خمرًا — يُمنع).</li>
+                <li>ما يترتب عليه مفسدة كثيرة دون بلوغ غلبة الظن (كبيوع الآجال المؤدية للربا).</li>
+              </ol>
+            `,
+            idHelp: "Sadd adz-Dzara'i = mencegah sarana mubah yang mengantarkan kepada kerusakan (mafsadah). 4 Pembagian Imam Asy-Syathibi: (1) Pasti menimbulkan mafsadah, (2) Jarang sekali menimbulkan mafsadah, (3) Sering/dugaan kuat menimbulkan mafsadah, (4) Banyak menimbulkan mafsadah tapi belum sampai ghalabatuzh zhann."
+          }
+        ]
+      }
+    ]
+  }
+];
+const SUBJECT_AR = "تاريخ التشريع الإسلامي";
+const CODE = "١٢١٨";
+let activeTab = 0;
+let allAnswersShown = false;
+let timerSeconds = 7200;
+let timerInterval = null;
+
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = EXAMS.map((ex, i) => `
+    <button class="tab-btn ${i === activeTab ? 'active' : ''}" onclick="switchTab(${i})">
+      <span class="t-title">${ex.title}</span>
+      <span class="t-sub">${ex.term}</span>
+    </button>
+  `).join('');
+}
+function switchTab(idx) {
+  activeTab = idx; allAnswersShown = false;
+  document.getElementById('toggleAllBtn').innerText = '👁️ إظهار كل الإجابات';
+  renderTabs(); renderExam();
+}
+function renderExam() {
+  const exam = EXAMS[activeTab];
+  let html = `
+    <div class="exam-sheet">
+      <div class="azhar-header">
+        <table>
+          <tr><th>جامعة الأزهر</th><th>المادة</th><td>${SUBJECT_AR}</td><th>كود المادة</th><td>${CODE}</td></tr>
+          <tr><th>كلية الشريعة والقانون بالقاهرة</th><th>الفرقة / الشعبة</th><td>الأولى — شريعة إسلامية</td><th>الزمن / الدرجة</th><td>ساعتان / (١٠٠) درجة</td></tr>
+        </table>
+        <div class="azhar-banner">${exam.title} — ${exam.term}</div>
+      </div>
+      <div class="bismillah"><span>أجب عما يأتي:</span><span style="font-size:0.9rem;font-family:'Cairo',sans-serif;color:var(--muted);">الدرجة الكلية: ١٠٠ درجة (٤ أسئلة × ٢٥ درجة)</span></div>
+  `;
+  exam.questions.forEach((q) => {
+    if (q.type === 'essay') {
+      html += `
+        <div class="q-block">
+          <div class="q-head"><div class="q-title"><strong>${q.header}</strong> ${q.prompt}</div><span class="q-deg">${q.degree}</span></div>
+          <textarea class="practice-area" placeholder="اكتب محاولة إجابتك هنا للتدريب..."></textarea>
+          <div class="q-actions">
+            <button class="ans-toggle" onclick="toggleBox('ans-${q.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+            <button class="id-toggle" onclick="toggleBox('id-${q.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+          </div>
+          <div class="answer-box" id="ans-${q.id}">
+            <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ (المعنى الواضح)</span><div class="easy-text">${q.easyHtml}</div></div>
+            <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${q.pageRef}</span>
+            <div class="answer-text">${q.answerHtml}</div>
+          </div>
+          <div class="id-box" id="id-${q.id}"><strong>Panduan Makna:</strong> ${q.idHelp}</div>
+        </div>`;
+    } else {
+      html += `<div class="q-block"><div class="q-head"><div class="q-title"><strong>${q.header}</strong></div><span class="q-deg">${q.degree}</span></div>`;
+      q.items.forEach((it) => {
+        const titleTxt = it.statement || it.prompt;
+        html += `
+          <div class="subq-card">
+            <div class="subq-title">${titleTxt}</div>
+            <textarea class="practice-area" style="min-height:64px;" placeholder="اكتب إجابتك هنا للتدريب..."></textarea>
+            <div class="q-actions">
+              <button class="ans-toggle" onclick="toggleBox('ans-${it.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+              <button class="id-toggle" onclick="toggleBox('id-${it.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+            </div>
+            <div class="answer-box" id="ans-${it.id}">
+              <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ</span><div class="easy-text">${it.easyHtml}</div></div>
+              <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${it.pageRef}</span>
+              <div class="answer-text">${it.answerHtml}</div>
+            </div>
+            <div class="id-box" id="id-${it.id}"><strong>Inti Makna:</strong> ${it.idHelp}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+  });
+  html += `</div>`;
+  document.getElementById('examContainer').innerHTML = html;
+}
+function toggleBox(id) { const el = document.getElementById(id); if (el) el.classList.toggle('open'); }
+function toggleAllAnswers() {
+  allAnswersShown = !allAnswersShown;
+  document.querySelectorAll('.answer-box').forEach((el) => el.classList.toggle('open', allAnswersShown));
+  document.getElementById('toggleAllBtn').innerText = allAnswersShown ? '🙈 إخفاء الإجابات' : '👁️ إظهار كل الإجابات';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timerBtn');
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.innerText = '▶ استئناف'; }
+  else {
+    btn.innerText = '⏸ إيقاف';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) timerSeconds--;
+      const h = String(Math.floor(timerSeconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((timerSeconds%3600)/60)).padStart(2,'0');
+      const s = String(timerSeconds%60).padStart(2,'0');
+      document.getElementById('timerDisplay').innerText = `${h}:${m}:${s}`;
+      const mob = document.getElementById('mobTimerTxt');
+      if (mob) mob.innerText = `${h}:${m}`;
+    }, 1000);
+  }
+}
+renderTabs(); renderExam();
+</script>
+</body>
+</html>

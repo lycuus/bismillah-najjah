@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة امتحان علوم الحديث (تعليق على تدريب الراوي) — BISMILLAH NAJJAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a09;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --primary: #2dd4bf;
+      --gold: #fbbf24;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      padding-bottom: 92px;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(251, 191, 36, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.14) 0%, transparent 50%);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 16, 14, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kaf-logo {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #041d17; font-weight: 800; padding: 4px 10px; border-radius: 9px;
+      font-family: monospace; font-size: 0.85rem; text-decoration: none;
+    }
+    .brand-badge { background: rgba(251,191,36,0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.35); font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .brand-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06);
+      color: #fff; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #1c1608; border-color: var(--gold); }
+    .btn-gold:hover { color: #1c1608; filter: brightness(1.06); }
+    .timer-pill { background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-family: monospace; font-weight: 700; direction: ltr; color: var(--primary); }
+    .container { max-width: 1000px; margin: 22px auto 40px; padding: 0 14px; }
+    .scope-banner {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border); border-right: 4px solid var(--gold);
+      backdrop-filter: blur(18px); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem;
+    }
+    .scope-banner .id-note { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.82rem; color: var(--muted); direction: ltr; text-align: left; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1 1 240px; background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px); border-radius: 16px; padding: 13px 16px; cursor: pointer;
+      font-family: inherit; text-align: right; color: var(--ink); transition: 0.2s;
+    }
+    .tab-btn.active { border-color: var(--primary); background: rgba(45, 212, 191, 0.12); box-shadow: 0 8px 24px rgba(45,212,191,0.12); }
+    .tab-btn .t-title { font-size: 1rem; font-weight: 800; color: var(--primary); display: block; }
+    .tab-btn .t-sub { font-size: 0.8rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .exam-sheet {
+      background: linear-gradient(155deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border); backdrop-filter: blur(22px);
+      border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .azhar-header { border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; overflow-x: auto; margin-bottom: 20px; background: rgba(0,0,0,0.25); }
+    .azhar-header table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .azhar-header th, .azhar-header td { border: 1px solid rgba(255,255,255,0.14); padding: 7px 10px; text-align: center; }
+    .azhar-header th { background: rgba(45,212,191,0.1); color: var(--primary); font-weight: 800; }
+    .azhar-banner { background: rgba(251,191,36,0.08); color: var(--gold); text-align: center; padding: 8px 12px; font-weight: 800; font-size: 0.96rem; border-top: 1px solid rgba(255,255,255,0.14); }
+    .bismillah { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .q-block { background: rgba(0,0,0,0.24); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.2rem; font-weight: 700; color: #fff; flex: 1 1 260px; }
+    .q-deg { white-space: nowrap; background: rgba(251,191,36,0.14); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); border-radius: 999px; padding: 2px 12px; font-size: 0.82rem; font-weight: 800; }
+    .subq-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .subq-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.14rem; font-weight: 700; color: #f8fafc; }
+    .practice-area {
+      width: 100%; min-height: 74px; border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 10px 14px; font-family: 'Cairo', 'Amiri', sans-serif; font-size: 0.94rem;
+      resize: vertical; background: rgba(0,0,0,0.32); color: #fff; margin-top: 10px;
+    }
+    .practice-area::placeholder { color: #64748b; }
+    .practice-area:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .ans-toggle { background: linear-gradient(135deg, var(--primary), #14b8a6); color: #04201a; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .id-toggle { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--glass-border); border-radius: 10px; padding: 7px 13px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .easy-box { background: rgba(251, 191, 36, 0.11); border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .easy-label { display: inline-block; background: var(--gold); color: #1c1608; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+    .easy-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.13rem; line-height: 1.9; color: #fef3c7; }
+    .easy-text ul { margin: 4px 0; padding-right: 20px; }
+    .answer-box { display: none; margin-top: 12px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.28); border-right: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px; }
+    .answer-box.open { display: block; }
+    .answer-label { display: inline-block; background: var(--primary); color: #04201a; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .page-chip { display: inline-block; background: rgba(0,0,0,0.35); color: var(--primary); border: 1px solid rgba(45,212,191,0.3); font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-right: 6px; }
+    .answer-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.1rem; line-height: 1.9; color: #e2e8f0; }
+    .answer-text ul, .answer-text ol { margin: 6px 0; padding-right: 22px; }
+    .id-box { display: none; margin-top: 10px; background: rgba(0,0,0,0.32); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 11px 14px; direction: ltr; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; color: #cbd5e1; }
+    .id-box.open { display: block; }
+
+    .mobile-dock { display: none; }
+    @media (max-width: 720px) {
+      .topbar .controls { display: none; }
+      .exam-sheet { padding: 14px 12px; border-radius: 18px; }
+      .q-block { padding: 12px; }
+      .subq-card { padding: 12px; }
+      .mobile-dock {
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+        width: calc(100% - 24px); max-width: 440px; z-index: 900;
+        display: flex; justify-content: space-around; align-items: center; gap: 6px;
+        padding: 9px 10px; border-radius: 24px;
+        background: rgba(16, 23, 21, 0.62);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18);
+      }
+      .dock-btn {
+        background: transparent; border: none; color: #cbd5e1;
+        font-family: inherit; font-size: 0.72rem; font-weight: 700;
+        padding: 6px 10px; border-radius: 12px; cursor: pointer; text-decoration: none;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+      }
+      .dock-btn.accent { color: var(--primary); background: rgba(45,212,191,0.12); }
+      .dock-btn.gold { color: var(--gold); }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="brand">
+    <a href="../index.html" class="kaf-logo">KAF</a>
+    <a href="../index.html" class="btn">← بوابة BISMILLAH NAJJAH</a>
+    <span class="brand-badge">محاكاة الامتحان ١٠٠٪</span>
+    <div>
+      <div class="brand-title">تدريبات امتحان: علوم الحديث (تعليق على تدريب الراوي) (كود ١٢١٦)</div>
+      <div class="brand-sub">Dr. Musthafa Abul Khoir & Dr. Abdul Muhsin (Fokus Ta'liq)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="timer-pill" id="timerDisplay">02:00:00</div>
+    <button class="btn" onclick="toggleTimer()" id="timerBtn">▶ بدء المؤقت</button>
+    <button class="btn btn-gold" onclick="toggleAllAnswers()" id="toggleAllBtn">👁️ إظهار كل الإجابات</button>
+  </div>
+</header>
+
+<nav class="mobile-dock" aria-label="Mobile Glass Backdoor">
+  <a href="../index.html" class="dock-btn"><span>🏠</span><span>Portal</span></a>
+  <button class="dock-btn accent" onclick="toggleTimer()" id="mobTimerBtn"><span>⏱️</span><span id="mobTimerTxt">02:00</span></button>
+  <button class="dock-btn gold" onclick="toggleAllAnswers()" id="mobAnsBtn"><span>👁️</span><span>الإجابات</span></button>
+</nav>
+
+<main class="container">
+  <div class="scope-banner">
+    <div><strong>التحديد المقرر:</strong> د. مصطفى أبو الخير + د. عبد المحسن (التعليق تحت الخط)</div>
+    <div class="id-note"><strong>Tips:</strong> Tulis jawaban Anda dulu atau klik <em>"عرض الإجابة"</em> untuk melihat versi <strong>Mudah Dihafal (Kuning)</strong> &amp; versi <strong>Kitab (Teal)</strong>.</div>
+  </div>
+  <div class="tabs" id="tabsBar"></div>
+  <div id="examContainer"></div>
+</main>
+<script>
+const EXAMS = [{"title": "النموذج الأول — الأساسيات والحديث الصحيح والحسن والضعيف", "term": "تدريب امتحانات الفصل الدراسي الأول", "questions": [{"id": "h1-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "عرِّف كلًا من: (١) علم الحديث دراية، (٢) علم الحديث رواية، (٣) الحديث اصطلاحًا، (٤) المُسنِد (بكسر النون) والمُسنَد (بفتح النون)، (٥) الحافظ والحُجّة.", "pageRef": "ص ٢٩ – ٣٢", "easyHtml": "<ul><li><strong>علم الحديث دراية:</strong> علم يُعرف به حال السند والمتن لمعرفة الصحيح من الضعيف.</li><li><strong>علم الحديث رواية:</strong> علم يشتمل على أقوال النبي ﷺ وأفعاله وتقريراته وصفاته.</li><li><strong>الحديث اصطلاحًا:</strong> ما أُضيف إلى النبي ﷺ من قول أو فعل أو تقرير أو صفة.</li><li><strong>المُسنِد:</strong> من يروي الحديث بسنده (وإن لم يكن له علم به)؛ و<strong>المُسنَد:</strong> الحديث المتصل إلى النبي ﷺ (أو كتاب جمع حديث كل صحابي على حدة).</li><li><strong>الحافظ:</strong> من حفظ ١٠٠ ألف حديث؛ و<strong>الحُجّة:</strong> من حفظ ٣٠٠ ألف حديث.</li></ul>", "answerHtml": "<ul><li><strong>علم الحديث دراية:</strong> علم يُعرف به حقيقة الرواية وشروطها وأنواعها وأحكامها وحال الرواة وأصناف المرويات؛ وموضوعه السند والمتن، وفائدته معرفة الصحيح من غيره.</li><li><strong>علم الحديث رواية:</strong> علم يشتمل على أقوال النبي ﷺ وأفعاله وتقريراته وصفاته الخَلقية والخُلقية وسيرته قبل البعثة وبعدها.</li><li><strong>الحديث اصطلاحًا:</strong> ما أُضيف إلى النبي ﷺ من قول أو فعل أو تقرير أو صفة خَلقية أو خُلقية حقيقةً أو حكمًا.</li><li><strong>المُسنِد (بكسر النون):</strong> من يروي الحديث بإسناده سواء كان عنده علم به أم لا. أما <strong>المُسنَد (بفتح النون):</strong> فله ٣ إطلاقات: المتصل ظاهره، المرفوع المتصل إلى النبي ﷺ، أو الكتاب الذي جُمع فيه مرويات كل صحابي على حدة كمسند أحمد.</li><li><strong>الحافظ:</strong> من حفظ مائة ألف حديث متنًا وإسنادًا ووعى علوم الحديث؛ و<strong>الحُجّة:</strong> من حفظ ثلاثمائة ألف حديث.</li></ul>", "idHelp": "Hafalkan 5 definisi inti di ta'liq Hal 29–32: Dirayah (tentang sanad & matan), Riwayah (isi sabda/perbuatan Nabi), Hadits (yang disandarkan ke Nabi), Musnid (perawi bersanad) vs Musnad (sanad bersambung ke Nabi/kitab musnad), Hafizh (100rb) vs Hujjah (300rb)."}, {"id": "h1-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب كتابةً):", "degree": "٢٥ درجة", "items": [{"id": "h1-tf1", "statement": "١- الشاذ والمنكر عند الحافظ ابن حجر اسمان لمسمى واحد.", "pageRef": "ص ٥٨ – ٧١", "easyHtml": "<strong>خطأ:</strong> عند ابن حجر الشاذ ما رواه الثقة مخالفًا للأوثق، والمنكر ما رواه الضعيف مخالفًا للثقات.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. ظاهر كلام ابن الصلاح أنهما اسمان لمسمى واحد، أما الصواب عند الحافظ ابن حجر فالشاذ ما يرويه الثقة مخالفًا لمن هو أوثق منه، والمنكر ما يرويه الضعيف مخالفًا للثقات.", "idHelp": "Salah. Menurut Ibnu Hajar keduanya berbeda: Syadz = tsiqah menyelisihi yang lebih tsiqah; Munkar = dhaif menyelisihi tsiqat."}, {"id": "h1-tf2", "statement": "٢- يشترط البخاري في صحيحه ثبوت السماع واللقاء بين الراوي وشيخه، ولا يكتفي بالمعاصرة وإمكان اللقاء كمسلم.", "pageRef": "ص ٥٨ – ٧١، ١٣١ – ١٣٢", "easyHtml": "<strong>صح:</strong> البخاري يشترط ثبوت اللقاء والسماع، أما مسلم فيكتفي بالمعاصرة وإمكان اللقاء.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. هذا من أهم أسباب أرجحية صحيح البخاري على صحيح مسلم في شدة الاتصال.", "idHelp": "Benar. Bukhari mensyaratkan bukti pernah bertemu/mendengar langsung, sedangkan Muslim cukup hidup sezaman dan memungkinkan bertemu."}, {"id": "h1-tf3", "statement": "٣- يجوز العمل بالحديث الضعيف في العقائد والأحكام الحلال والحرام إذا اشتد ضعفه.", "pageRef": "ص ١٨٧ – ١٩٠", "easyHtml": "<strong>خطأ:</strong> لا يُعمل بالضعيف في العقائد والأحكام، وإنما في فضائل الأعمال بشروط (منها ألا يكون شديد الضعف).", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. لا يُعمل بالحديث الضعيف في العقائد والأحكام، وإنما يُعمل به في فضائل الأعمال والمواعظ بشروط ثلاثة: ألا يكون شديد الضعف، وأن يندرج تحت أصل عام، وألا يُعتقد عند العمل به ثبوته بل يُحتاط.", "idHelp": "Salah. Hadis dhaif tidak dipakai untuk akidah dan hukum halal-haram; hanya boleh untuk fadha'il a'mal dengan 3 syarat."}, {"id": "h1-tf4", "statement": "٤- الحديث المعضل هو ما سقط من إسناده راوٍ واحد فقط في أي موضع.", "pageRef": "ص ٢٠٣", "easyHtml": "<strong>خطأ:</strong> المعضل ما سقط من إسناده راويان فأكثر على التوالي.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. الحديث المعضل هو ما سقط من إسناده <strong>اثنان فأكثر على التوالي</strong>، أما سقوط راوٍ واحد في أثناء السند فهو المنقطع.", "idHelp": "Salah. Mu'dhal adalah gugurnya 2 perawi atau lebih secara berturut-turut."}, {"id": "h1-tf5", "statement": "٥- الحديث الموضوع هو المكذوب المختلق المصنوع المنسوب إلى النبي ﷺ، ولا تحل روايته إلا لبيان وضعه.", "pageRef": "ص ٢١٩ – ٢٢٠", "easyHtml": "<strong>صح:</strong> الموضوع هو المكذوب على النبي ﷺ، وتحرم روايته إلا مع بيان أنه موضوع.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. يحرم نقله وروايته لأحد علم حاله إلا مقرونًا ببيان وضعه لتحذير الناس منه.", "idHelp": "Benar. Hadis Maudhu' adalah hadis palsu; haram meriwayatkannya kecuali disertai penjelasan kepalsuannya."}]}, {"id": "h1-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "اذكر شروط الحديث الصحيح المتفق عليها خمسةً مع شرح كل شرط بإيجاز، ثم وضِّح المراد بقولهم: «هذا حديث حسن صحيح»، وهل يلزم من صحة الإسناد صحة المتن؟", "pageRef": "ص ٥٨ – ٧١، ١٦٨ – ١٦٩", "easyHtml": "<ul><li><strong>الشروط الخمسة:</strong> (١) اتصال السند، (٢) عدالة الرواة، (٣) تمام الضبط، (٤) عدم الشذوذ، (٥) عدم العلة القادحة.</li><li><strong>معنى «حسن صحيح»:</strong> إما أن له إسنادين (أحدهما حسن والآخر صحيح)، أو اختلف العلماء فيه (حسن عند قوم وصحيح عند آخرين) إن كان له إسناد واحد.</li><li><strong>هل يلزم من صحة الإسناد صحة المتن؟</strong> <strong>لا يلزم</strong>؛ فقد يصح السند ويكون في المتن شذوذ أو علة قادحة.</li></ul>", "answerHtml": "<ul><li><strong>شروط الحديث الصحيح الخمسة:</strong> (١) <strong>اتصال الإسناد:</strong> سماع كل راوٍ ممن فوقه؛ (٢) <strong>عدالة الرواة:</strong> الإسلام والبلوغ والعقل والسلامة من الفسق وخوارم المروءة؛ (٣) <strong>ضبط الرواة:</strong> ضبط صدر أو ضبط كتاب؛ (٤) <strong>السلامة من الشذوذ:</strong> ألا يخالف الثقة من هو أوثق منه؛ (٥) <strong>السلامة من العلة القادحة:</strong> خلوه من العيوب الخفية المؤثرة.</li><li><strong>المراد بقول الترمذي «حسن صحيح» (ص ١٦٩):</strong> إن كان للحديث إسنادان فأحدهما حسن والآخر صحيح، وإن كان له إسناد واحد فمعناه أنه حسن عند قوم وصحيح عند آخرين (لتردد الناظرين).</li><li><strong>هل يلزم من صحة الإسناد صحة المتن؟ (ص ١٦٨):</strong> لا يلزم ذلك؛ إذ قد يصح الإسناد ظاهرًا ويكون المتن شاذًا أو معللًا.</li></ul>", "idHelp": "5 Syarat Shahih (bersambung, adil, dhabith, bebas syadz, bebas illat). Arti 'Hasan Shahih': punya 2 sanad atau beda penilaian ulama. Kesehatan sanad TIDAK otomatis memastikan kesehatan matan."}, {"id": "h1-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "h1-sq1", "prompt": "١- عرِّف الحديث الحسن لذاته، واذكر الفرق بينه وبين الصحيح، وبمَ يرتقي الضعيف إلى الحسن لغيره؟", "pageRef": "ص ١٥٣ – ١٥٨، ١٨٠ – ١٨١", "easyHtml": "<strong>الحسن لذاته:</strong> ما توفرت فيه شروط الصحيح لكن <strong>خفّ ضبط راويه</strong> قليلًا.<br><strong>يرتقي الضعيف للحسن لغيره:</strong> إذا كان ضعفه خفيفًا وتعددت طرقه من وجوه أخرى تقويه.", "answerHtml": "<strong>الحسن لذاته:</strong> ما اتصل سنده بنقل العدل الذي <strong>خفّ ضبطه</strong> عن مثله إلى منتهاه من غير شذوذ ولا علة. فالفرق بينه وبين الصحيح هو درجة الضبط (تام في الصحيح، أخف في الحسن).<br><strong>ارتقاء الضعيف إلى الحسن لغيره:</strong> إذا كان الضعف ناشئًا عن سوء حفظ أو إرسال خفيف، وجاء من طريق آخر معتبر جبره فارتقى إلى الحسن لغيره.", "idHelp": "Hasan lidzatihi = seperti shahih tapi dhabth-nya lebih ringan. Dhaif ringan naik menjadi Hasan lighairihi bila punya jalur lain yang menguatkannya."}, {"id": "h1-sq2", "prompt": "٢- ما المقصود بالحديث الصحيح لغيره؟ وما أبرز مظان الأحاديث الحسان؟", "pageRef": "ص ١٧٤ – ١٧٧", "easyHtml": "<strong>الصحيح لغيره:</strong> هو الحسن لذاته إذا جاء من طريق آخر مثله أو أقوى منه.<br><strong>مظان الحسان:</strong> سنن أبي داود، وجامع الترمذي، وسنن الدارقطني، ومسند أحمد.", "answerHtml": "<strong>الصحيح لغيره:</strong> هو الحديث الحسن لذاته إذا رُوي من طريق آخر مثله أو أقوى منه، فيرتقي بتعدد الطرق إلى درجة الصحيح لغيره.<br><strong>أبرز مظان الأحاديث الحسان:</strong> سنن أبي داود، وجامع الترمذي، وسنن الدارقطني، ومسانيد كمسند أحمد.", "idHelp": "Shahih lighairihi = hadis hasan lidzatihi yang dikuatkan jalur lain. Sumber hadis hasan: Sunan Abi Dawud, Jami' at-Tirmidzi, Sunan ad-Daraquthni."}, {"id": "h1-sq3", "prompt": "٣- قارن بإيجاز بين الحديث المعلق والحديث المرسل والحديث المنقطع.", "pageRef": "ص ١٩٢ – ٢٠٢", "easyHtml": "<strong>المعلق:</strong> ما حُذف من مبتدأ إسناده راوٍ فأكثر.<br><strong>المرسل:</strong> ما رفعه التابعي إلى النبي ﷺ (سقط الصحابي).<br><strong>المنقطع:</strong> ما سقط من وسط إسناده راوٍ (ليس في أوله ولا آخره).", "answerHtml": "<strong>المعلق:</strong> ما حُذف من مبدأ إسناده راوٍ فأكثر على التوالي ولو إلى آخر السند.<br><strong>المرسل:</strong> ما أضافه التابعي إلى النبي ﷺ مباشرةً بسقوط الصحابي.<br><strong>المنقطع:</strong> ما سقط من أثناء إسناده راوٍ واحد أو أكثر في مواضع غير متوالية.", "idHelp": "Mu'allaq = gugur di awal sanad. Mursal = Tabi'in langsung ke Nabi (gugur Sahabat). Munqathi' = gugur di tengah sanad."}, {"id": "h1-sq4", "prompt": "٤- ما المقصود بالتدليس (تدليس الإسناد وتدليس الشيوخ)؟ وما الفرق بين المدلَّس والمرسل الخفي؟", "pageRef": "ص ٢٠٦ – ٢١٥", "easyHtml": "<strong>تدليس الإسناد:</strong> أن يروي الراوي عمن لقيه ما لم يسمعه منه بلفظ يوهم السماع (كـ«عن» أو «قال»).<br><strong>تدليس الشيوخ:</strong> أن يصف شيخه بما لا يُعرف به كي لا يُعرف.<br><strong>الفرق عن المرسل الخفي:</strong> المدلِّس لقي شيخه، أما المرسل الخفي فعاصره ولم يلقه.", "answerHtml": "<strong>تدليس الإسناد:</strong> أن يروي الراوي عمن سمع منه ما لم يسمعه منه بصيغة تحتمل السماع كالعنعنة.<br><strong>تدليس الشيوخ:</strong> أن يسمي شيخه أو يكنيه أو ينسبه بما لا يشتهر به.<br><strong>الفرق:</strong> المدلِّس يروي عمن لقيه وسمع منه في الجملة، أما المرسل الخفي فيروي عمن عاصره ولم يلقه أصلًا.", "idHelp": "Tadlis Isnad = meriwayatkan dari guru yang pernah ditemui sesuatu yang belum didengarnya dengan lafal 'an'. Tadlis Syuyukh = menyebut guru dengan gelar asing. Mursal Khafi = sezaman tapi tidak pernah bertemu."}, {"id": "h1-sq5", "prompt": "٥- عرِّف كلًا من: الحديث المتروك، والحديث المدرج، والحديث المقلوب.", "pageRef": "ص ٢٢٨، ٢٣٩ – ٢٤١", "easyHtml": "<strong>المتروك:</strong> ما رواه راوٍ متهم بالكذب.<br><strong>المدرج:</strong> ما أُدخل فيه كلام من كلام الراوي وليس من الحديث.<br><strong>المقلوب:</strong> ما قُلب فيه لفظ بلفظ في السند أو المتن.", "answerHtml": "<strong>المتروك:</strong> الحديث الذي في إسناده راوٍ متهم بالكذب أو فاحش الغلط أو الغفلة.<br><strong>المدرج:</strong> ما غُيِّر سياق إسناده أو أُدخل في متنه ما ليس منه من كلام الراوي بلا فصل.<br><strong>المقلوب:</strong> إبدال لفظ بآخر في سند الحديث أو متنه بتقديم أو تأخير.", "idHelp": "Matruk = perawi tertuduh dusta. Mudraj = terselip kata perawi di matan/sanad. Maqlub = tertukar kata/nama dalam sanad atau matan."}]}]}, {"title": "النموذج الثاني — المتواتر والآحاد ومراتب الصحيح والعلل", "term": "تدريب شامل لبقية التحديد (التعليق)", "questions": [{"id": "h2-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "فرِّق بين الحديث المتواتر والحديث الآحاد من حيث التعريف وما يفيده كل منهما، ثم اذكر أقسام الآحاد باعتبار عدد الرواة مع التمثيل.", "pageRef": "ص ٥٨ – ٧١", "easyHtml": "<ul><li><strong>المتواتر:</strong> رواه جمع غفير يستحيل تواطؤهم على الكذب، ويفيد <strong>العلم اليقيني</strong> (لفظي ومعنوي).</li><li><strong>الآحاد:</strong> ما لم يبلغ حد التواتر، ويفيد <strong>الظن الراجح</strong> (إلا المحتف بالقرائن فيفيد العلم).</li><li><strong>أقسام الآحاد (٣):</strong> (١) <strong>الغريب:</strong> انفرد به راوٍ واحد؛ (٢) <strong>العزيز:</strong> رواه اثنان؛ (٣) <strong>المشهور:</strong> رواه ثلاثة فأكثر ولم يبلغ التواتر.</li></ul>", "answerHtml": "<ul><li><strong>الحديث المتواتر:</strong> ما رواه جماعة عن جماعة من أول السند إلى آخره تحيل العادة تواطؤهم على الكذب، ويفيد العلم اليقيني القطعي، وينقسم إلى متواتر لفظي ومتواتر معنوي.</li><li><strong>حديث الآحاد:</strong> ما لم يجتمع فيه شروط المتواتر، ويفيد الظن الراجح (ويفيد العلم إن احتف بالقرائن كالشيخين).</li><li><strong>أقسام الآحاد باعتبار العدد:</strong> (١) <strong>الغريب:</strong> ما تفرد بروايته راوٍ واحد في أي طبقة؛ (٢) <strong>العزيز:</strong> ما رواه راويان في أي طبقة؛ (٣) <strong>المشهور:</strong> ما رواه ثلاثة فأكثر في كل طبقة ولم يبلغ حد التواتر (مثل: إنما الأعمال بالنيات).</li></ul>", "idHelp": "Mutawatir (banyak perawi, ilmu yakin) vs Ahad (kurang dari mutawatir, zhan rajih). Ahad dibagi 3: Gharib (1), Aziz (2), Masyhur (3+)."}, {"id": "h2-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب كتابةً):", "degree": "٢٥ درجة", "items": [{"id": "h2-tf1", "statement": "١- قولهم «هذا حديث صحيح» يعني القطع بأن النبي ﷺ قاله في نفس الأمر قطعًا يقينيًا.", "pageRef": "ص ٥٨ – ٧١", "easyHtml": "<strong>خطأ:</strong> معناه صحة الإسناد في الظاهر؛ لاحتمال خطأ الثقة ونسيانه.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. المراد بقولهم «حديث صحيح» أنه اتصل سنده بالشروط المعتبرة ظاهرًا، لا أنه مقطوع به في نفس الأمر لجواز الخطأ والنسيان على الثقة.", "idHelp": "Salah. Shahih berarti memenuhi syarat sanad secara zhahir, bukan kepastian mutlak karena perawi tsiqah bisa saja keliru."}, {"id": "h2-tf2", "statement": "٢- يُعد صحيح البخاري أصح الكتب بعد القرآن الكريم، يليه صحيح مسلم عند الجمهور.", "pageRef": "ص ١٣١ – ١٣٢", "easyHtml": "<strong>صح:</strong> أصح الكتب بعد القرآن صحيح البخاري ثم صحيح مسلم.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. اتفق الجمهور على أن صحيح البخاري أصح من صحيح مسلم وأكثر فوائد.", "idHelp": "Benar. Menurut jumhur, Shahih Bukhari paling shahih setelah Al-Qur'an, disusul Shahih Muslim."}, {"id": "h2-tf3", "statement": "٣- إذا أُضيف الحديث إلى الصحابي من قول أو فعل سُمي حديثًا مقطوعًا.", "pageRef": "ص ٢٩ – ٣٢", "easyHtml": "<strong>خطأ:</strong> المضاف إلى الصحابي يُسمى <strong>موقوفًا</strong>، أما المقطوع فما أُضيف إلى التابعي.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. المضاف إلى الصحابي يُسمى <strong>موقوفًا</strong>، أما المقطوع فهو ما أُضيف إلى التابعي أو من بعده.", "idHelp": "Salah. Yang disandarkan ke Sahabat disebut Mauquf, sedangkan Maqthu' disandarkan ke Tabi'in."}, {"id": "h2-tf4", "statement": "٤- الحديث الضعيف الذي سببه الطعن في عدالة الراوي (كالموضوع والمتروك) ينجبر بكثرة الطرق ويرتقي إلى الحسن لغيره.", "pageRef": "ص ١٨٠ – ١٨١", "easyHtml": "<strong>خطأ:</strong> شديد الضعف (الموضوع والمتروك) لا ينجبر أبدًا بكثرة الطرق.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. لا ينجبر شديد الضعف كالموضوع والمتروك، وإنما ينجبر الضعيف الخفيف الذي سببه سوء الحفظ أو الانقطاع الخفيف.", "idHelp": "Salah. Dhaif berat (maudhu'/matruk) tidak bisa terangkat oleh banyaknya jalur."}, {"id": "h2-tf5", "statement": "٥- من فوائد علم الحديث درايةً معرفة الصحيح من السقيم للتمييز بين المقبول والمردود.", "pageRef": "ص ٢٩ – ٣٢", "easyHtml": "<strong>صح:</strong> ثمرة علم الحديث دراية هي معرفة المقبول للعمل به والمردود لتركه.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. وهذه هي الغاية الكبرى من علم مصطلح الحديث.", "idHelp": "Benar. Tujuan ilmu hadis dirayah adalah membedakan hadis maqbul dan mardud."}]}, {"id": "h2-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "اذكر مراتب الحديث الصحيح السبعة باعتبار ما دوّنه الأئمة في كتبهم، ثم بيِّن شروط العمل بالحديث الضعيف عند العلماء.", "pageRef": "ص ١٣١ – ١٣٢، ١٨٧ – ١٩٠", "easyHtml": "<ul><li><strong>مراتب الصحيح السبعة:</strong> (١) ما اتفق عليه البخاري ومسلم، (٢) ما انفرد به البخاري، (٣) ما انفرد به مسلم، (٤) على شرطهما ولم يخرجاه، (٥) على شرط البخاري فقط، (٦) على شرط مسلم فقط، (٧) ما صح عند غيرهما.</li><li><strong>شروط العمل بالضعيف (٣):</strong> (١) ألا يكون شديد الضعف، (٢) أن يندرج تحت أصل عام، (٣) ألا يُعتقد عند العمل به ثبوته بل الاحتياط، وذلك في فضائل الأعمال فقط.</li></ul>", "answerHtml": "<ul><li><strong>مراتب الحديث الصحيح السبعة:</strong> (١) المتفق عليه (البخاري ومسلم)؛ (٢) ما انفرد به البخاري؛ (٣) ما انفرد به مسلم؛ (٤) ما كان على شرطهما ولم يخرجاه؛ (٥) ما كان على شرط البخاري وحده؛ (٦) ما كان على شرط مسلم وحده؛ (٧) ما صح عند غيرهما من الأئمة كابن خزيمة وابن حبان.</li><li><strong>شروط العمل بالحديث الضعيف في فضائل الأعمال:</strong> (١) أن يكون الضعف غير شديد؛ (٢) أن يندرج تحت أصل عام معمول به؛ (٣) ألا يُعتقد عند العمل به ثبوته لئلا يُنسب إلى النبي ﷺ ما لم يقله.</li></ul>", "idHelp": "7 Tingkatan Shahih (Muttafaq 'alaih -> Bukhari -> Muslim -> Syarat keduanya -> Syarat Bukhari -> Syarat Muslim -> Shahih selain keduanya) + 3 syarat mengamalkan dhaif di fadha'il."}, {"id": "h2-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "h2-sq1", "prompt": "١- اذكر المذاهب الثلاثة في مسألة «أصح الأسانيد مطلقًا» مع ذكر مثال لأشهرها.", "pageRef": "ص ٩٠", "easyHtml": "<strong>ثلاثة مذاهب:</strong> (١) لا يُحكم لإسناد مطلقًا بالأصحية، (٢) يجوز الحكم مطلقًا، (٣) يُقيد ببلد أو صحابي (أصح أسانيد ابن عمر: مالك عن نافع عن ابن عمر).", "answerHtml": "<strong>ثلاثة مذاهب:</strong> (١) المنع مطلقًا (مذهب ابن الصلاح والنووي) لاستحالة حصر الأسانيد؛ (٢) الجواز مطلقًا؛ (٣) التقييد ببلد أو صحابي، مثل: مالك عن نافع عن ابن عمر، والزهري عن سالم عن أبيه.", "idHelp": "3 Pendapat tentang Asahh al-Asanid: (1) Tidak ada yang mutlak, (2) Boleh menilai mutlak, (3) Dibatasi per sahabat/kota (cth Malik dari Nafi' dari Ibnu Umar)."}, {"id": "h2-sq2", "prompt": "٢- متى يُعد خبر الآحاد مفيدًا للعلم اليقيني؟", "pageRef": "ص ٥٨ – ٧١", "easyHtml": "إذا <strong>احتفّ بالقرائن</strong>، كأحاديث الصحيحين، والمشهور السالم من الضعف، والمسلسل بالأئمة الحفاظ.", "answerHtml": "يفيد خبر الآحاد العلم اليقيني النظري إذا <strong>احتف بالقرائن</strong>، وهي ثلاثة أصناف: ما أخرجه البخاري ومسلم أو أحدهما، والمشهور الذي سلمت طرقه من الضعف والعلل، والمسلسل بالأئمة الحفاظ المتقنين.", "idHelp": "Khabar Ahad berfaedah ilmu yakin jika dikelilingi qarinah (Bukhari-Muslim, Masyhur yang selamat dari illat, atau Musalsal para imam)."}, {"id": "h2-sq3", "prompt": "٣- ما حكم الحديث المقبول إذا لم يُسمَّ بصحيح ولا حسن؟", "pageRef": "ص ١٨١", "easyHtml": "يُعمل به متى ثبت قبوله، لأن المدار على توفر شروط القبول لا مجرد التسمية.", "answerHtml": "المقبول يشمل الصحيح والحسن بنوعيهما، وما ثبت قبوله عند الأئمة يُحتج به ويُعمل به وإن عبروا عنه بألفاظ أخرى كـ«جيد» أو «ثابت».", "idHelp": "Setiap hadis yang memenuhi syarat maqbul wajib diamalkan meski ulama memakai istilah lain seperti 'jayyid' atau 'tsabit'."}, {"id": "h2-sq4", "prompt": "٤- اذكر أنواع الإدراج مع بيان حكمه عند المحدثين.", "pageRef": "ص ٢٣٩ – ٢٤٠", "easyHtml": "<strong>نوعان:</strong> إدراج في المتن (إدخال كلام الراوي)، وإدراج في الإسناد.<br><strong>حكمه:</strong> حرام إذا أُدرج عمدًا بغير بيان، إلا ما كان لتفسير غريب فيجوز مع التبيين.", "answerHtml": "<strong>نوعان:</strong> (١) <strong>إدراج المتن:</strong> إدخال كلام من الراوي في أول المتن أو وسطه أو آخره؛ (٢) <strong>إدراج الإسناد:</strong> مثل جمع جماعة على إسناد واحد مع اختلاف أسانيدهم.<br><strong>حكمه:</strong> يحرم تعمده بغير بيان، ويجوز لتفسير غريب إذا فُصل وبُيِّن.", "idHelp": "2 Jenis Idraj: pada Matan dan pada Sanad. Hukumnya haram jika disengaja tanpa penjelasan."}, {"id": "h2-sq5", "prompt": "٥- اذكر قسمي الحديث المقلوب مع ضرب مثال.", "pageRef": "ص ٢٤١", "easyHtml": "<strong>قسمان:</strong> (١) مقلوب السند (تقديم اسم على اسم كـ«كعب بن مرة» و«مرة بن كعب»)، (٢) مقلوب المتن (كـ«حتى لا تعلم يمينه ما تنفق شماله»).", "answerHtml": "<strong>قسمان:</strong> (١) <strong>قلب في السند:</strong> مثل تقديم اسم الأب أو جعل إسناد متن لمتن آخر؛ (٢) <strong>قلب في المتن:</strong> مثل رواية: «حتى لا تعلم يمينه ما تنفق شماله» والأصل: «لا تعلم شماله ما تنفق يمينه».", "idHelp": "2 Jenis Maqlub: di Sanad (nama tertukar) dan di Matan (cth hadis tangan kanan & kiri)."}]}]}];
+const SUBJECT_AR = "علوم الحديث (تعليق على تدريب الراوي)";
+const CODE = "١٢١٦";
+let activeTab = 0;
+let allAnswersShown = false;
+let timerSeconds = 7200;
+let timerInterval = null;
+
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = EXAMS.map((ex, i) => `
+    <button class="tab-btn ${i === activeTab ? 'active' : ''}" onclick="switchTab(${i})">
+      <span class="t-title">${ex.title}</span>
+      <span class="t-sub">${ex.term}</span>
+    </button>
+  `).join('');
+}
+function switchTab(idx) {
+  activeTab = idx; allAnswersShown = false;
+  document.getElementById('toggleAllBtn').innerText = '👁️ إظهار كل الإجابات';
+  renderTabs(); renderExam();
+}
+function renderExam() {
+  const exam = EXAMS[activeTab];
+  let html = `
+    <div class="exam-sheet">
+      <div class="azhar-header">
+        <table>
+          <tr><th>جامعة الأزهر</th><th>المادة</th><td>${SUBJECT_AR}</td><th>كود المادة</th><td>${CODE}</td></tr>
+          <tr><th>كلية الشريعة والقانون بالقاهرة</th><th>الفرقة / الشعبة</th><td>الأولى — شريعة إسلامية</td><th>الزمن / الدرجة</th><td>ساعتان / (١٠٠) درجة</td></tr>
+        </table>
+        <div class="azhar-banner">${exam.title} — ${exam.term}</div>
+      </div>
+      <div class="bismillah"><span>أجب عما يأتي:</span><span style="font-size:0.9rem;font-family:'Cairo',sans-serif;color:var(--muted);">الدرجة الكلية: ١٠٠ درجة (٤ أسئلة × ٢٥ درجة)</span></div>
+  `;
+  exam.questions.forEach((q) => {
+    if (q.type === 'essay') {
+      html += `
+        <div class="q-block">
+          <div class="q-head"><div class="q-title"><strong>${q.header}</strong> ${q.prompt}</div><span class="q-deg">${q.degree}</span></div>
+          <textarea class="practice-area" placeholder="اكتب محاولة إجابتك هنا للتدريب..."></textarea>
+          <div class="q-actions">
+            <button class="ans-toggle" onclick="toggleBox('ans-${q.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+            <button class="id-toggle" onclick="toggleBox('id-${q.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+          </div>
+          <div class="answer-box" id="ans-${q.id}">
+            <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ (المعنى الواضح)</span><div class="easy-text">${q.easyHtml}</div></div>
+            <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${q.pageRef}</span>
+            <div class="answer-text">${q.answerHtml}</div>
+          </div>
+          <div class="id-box" id="id-${q.id}"><strong>Panduan Makna:</strong> ${q.idHelp}</div>
+        </div>`;
+    } else {
+      html += `<div class="q-block"><div class="q-head"><div class="q-title"><strong>${q.header}</strong></div><span class="q-deg">${q.degree}</span></div>`;
+      q.items.forEach((it) => {
+        const titleTxt = it.statement || it.prompt;
+        html += `
+          <div class="subq-card">
+            <div class="subq-title">${titleTxt}</div>
+            <textarea class="practice-area" style="min-height:64px;" placeholder="اكتب إجابتك هنا للتدريب..."></textarea>
+            <div class="q-actions">
+              <button class="ans-toggle" onclick="toggleBox('ans-${it.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+              <button class="id-toggle" onclick="toggleBox('id-${it.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+            </div>
+            <div class="answer-box" id="ans-${it.id}">
+              <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ</span><div class="easy-text">${it.easyHtml}</div></div>
+              <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${it.pageRef}</span>
+              <div class="answer-text">${it.answerHtml}</div>
+            </div>
+            <div class="id-box" id="id-${it.id}"><strong>Inti Makna:</strong> ${it.idHelp}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+  });
+  html += `</div>`;
+  document.getElementById('examContainer').innerHTML = html;
+}
+function toggleBox(id) { const el = document.getElementById(id); if (el) el.classList.toggle('open'); }
+function toggleAllAnswers() {
+  allAnswersShown = !allAnswersShown;
+  document.querySelectorAll('.answer-box').forEach((el) => el.classList.toggle('open', allAnswersShown));
+  document.getElementById('toggleAllBtn').innerText = allAnswersShown ? '🙈 إخفاء الإجابات' : '👁️ إظهار كل الإجابات';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timerBtn');
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.innerText = '▶ استئناف'; }
+  else {
+    btn.innerText = '⏸ إيقاف';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) timerSeconds--;
+      const h = String(Math.floor(timerSeconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((timerSeconds%3600)/60)).padStart(2,'0');
+      const s = String(timerSeconds%60).padStart(2,'0');
+      document.getElementById('timerDisplay').innerText = `${h}:${m}:${s}`;
+      const mob = document.getElementById('mobTimerTxt');
+      if (mob) mob.innerText = `${h}:${m}`;
+    }, 1000);
+  }
+}
+renderTabs(); renderExam();
+</script>
+</body>
+</html>

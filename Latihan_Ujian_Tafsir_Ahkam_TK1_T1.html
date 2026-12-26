@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة امتحان تفسير آيات الأحكام (أحكام القرآن لابن الفرس) — BISMILLAH NAJJAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a09;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --primary: #2dd4bf;
+      --gold: #fbbf24;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      padding-bottom: 92px;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(251, 191, 36, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.14) 0%, transparent 50%);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 16, 14, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kaf-logo {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #041d17; font-weight: 800; padding: 4px 10px; border-radius: 9px;
+      font-family: monospace; font-size: 0.85rem; text-decoration: none;
+    }
+    .brand-badge { background: rgba(251,191,36,0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.35); font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .brand-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06);
+      color: #fff; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #1c1608; border-color: var(--gold); }
+    .btn-gold:hover { color: #1c1608; filter: brightness(1.06); }
+    .timer-pill { background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-family: monospace; font-weight: 700; direction: ltr; color: var(--primary); }
+    .container { max-width: 1000px; margin: 22px auto 40px; padding: 0 14px; }
+    .scope-banner {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border); border-right: 4px solid var(--gold);
+      backdrop-filter: blur(18px); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem;
+    }
+    .scope-banner .id-note { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.82rem; color: var(--muted); direction: ltr; text-align: left; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1 1 240px; background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px); border-radius: 16px; padding: 13px 16px; cursor: pointer;
+      font-family: inherit; text-align: right; color: var(--ink); transition: 0.2s;
+    }
+    .tab-btn.active { border-color: var(--primary); background: rgba(45, 212, 191, 0.12); box-shadow: 0 8px 24px rgba(45,212,191,0.12); }
+    .tab-btn .t-title { font-size: 1rem; font-weight: 800; color: var(--primary); display: block; }
+    .tab-btn .t-sub { font-size: 0.8rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .exam-sheet {
+      background: linear-gradient(155deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border); backdrop-filter: blur(22px);
+      border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .azhar-header { border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; overflow-x: auto; margin-bottom: 20px; background: rgba(0,0,0,0.25); }
+    .azhar-header table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .azhar-header th, .azhar-header td { border: 1px solid rgba(255,255,255,0.14); padding: 7px 10px; text-align: center; }
+    .azhar-header th { background: rgba(45,212,191,0.1); color: var(--primary); font-weight: 800; }
+    .azhar-banner { background: rgba(251,191,36,0.08); color: var(--gold); text-align: center; padding: 8px 12px; font-weight: 800; font-size: 0.96rem; border-top: 1px solid rgba(255,255,255,0.14); }
+    .bismillah { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .q-block { background: rgba(0,0,0,0.24); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.2rem; font-weight: 700; color: #fff; flex: 1 1 260px; }
+    .q-deg { white-space: nowrap; background: rgba(251,191,36,0.14); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); border-radius: 999px; padding: 2px 12px; font-size: 0.82rem; font-weight: 800; }
+    .subq-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .subq-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.14rem; font-weight: 700; color: #f8fafc; }
+    .practice-area {
+      width: 100%; min-height: 74px; border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 10px 14px; font-family: 'Cairo', 'Amiri', sans-serif; font-size: 0.94rem;
+      resize: vertical; background: rgba(0,0,0,0.32); color: #fff; margin-top: 10px;
+    }
+    .practice-area::placeholder { color: #64748b; }
+    .practice-area:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .ans-toggle { background: linear-gradient(135deg, var(--primary), #14b8a6); color: #04201a; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .id-toggle { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--glass-border); border-radius: 10px; padding: 7px 13px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .easy-box { background: rgba(251, 191, 36, 0.11); border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .easy-label { display: inline-block; background: var(--gold); color: #1c1608; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+    .easy-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.13rem; line-height: 1.9; color: #fef3c7; }
+    .easy-text ul { margin: 4px 0; padding-right: 20px; }
+    .answer-box { display: none; margin-top: 12px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.28); border-right: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px; }
+    .answer-box.open { display: block; }
+    .answer-label { display: inline-block; background: var(--primary); color: #04201a; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .page-chip { display: inline-block; background: rgba(0,0,0,0.35); color: var(--primary); border: 1px solid rgba(45,212,191,0.3); font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-right: 6px; }
+    .answer-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.1rem; line-height: 1.9; color: #e2e8f0; }
+    .answer-text ul, .answer-text ol { margin: 6px 0; padding-right: 22px; }
+    .id-box { display: none; margin-top: 10px; background: rgba(0,0,0,0.32); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 11px 14px; direction: ltr; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; color: #cbd5e1; }
+    .id-box.open { display: block; }
+
+    .mobile-dock { display: none; }
+    @media (max-width: 720px) {
+      .topbar .controls { display: none; }
+      .exam-sheet { padding: 14px 12px; border-radius: 18px; }
+      .q-block { padding: 12px; }
+      .subq-card { padding: 12px; }
+      .mobile-dock {
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+        width: calc(100% - 24px); max-width: 440px; z-index: 900;
+        display: flex; justify-content: space-around; align-items: center; gap: 6px;
+        padding: 9px 10px; border-radius: 24px;
+        background: rgba(16, 23, 21, 0.62);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18);
+      }
+      .dock-btn {
+        background: transparent; border: none; color: #cbd5e1;
+        font-family: inherit; font-size: 0.72rem; font-weight: 700;
+        padding: 6px 10px; border-radius: 12px; cursor: pointer; text-decoration: none;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+      }
+      .dock-btn.accent { color: var(--primary); background: rgba(45,212,191,0.12); }
+      .dock-btn.gold { color: var(--gold); }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="brand">
+    <a href="../index.html" class="kaf-logo">KAF</a>
+    <a href="../index.html" class="btn">← بوابة BISMILLAH NAJJAH</a>
+    <span class="brand-badge">محاكاة الامتحان ١٠٠٪</span>
+    <div>
+      <div class="brand-title">تدريبات امتحان: تفسير آيات الأحكام (أحكام القرآن لابن الفرس) (كود ١٢١٤)</div>
+      <div class="brand-sub">Dr. Muhammad Rojab (13–44) & Dr. Umar Amin (175–233)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="timer-pill" id="timerDisplay">02:00:00</div>
+    <button class="btn" onclick="toggleTimer()" id="timerBtn">▶ بدء المؤقت</button>
+    <button class="btn btn-gold" onclick="toggleAllAnswers()" id="toggleAllBtn">👁️ إظهار كل الإجابات</button>
+  </div>
+</header>
+
+<nav class="mobile-dock" aria-label="Mobile Glass Backdoor">
+  <a href="../index.html" class="dock-btn"><span>🏠</span><span>Portal</span></a>
+  <button class="dock-btn accent" onclick="toggleTimer()" id="mobTimerBtn"><span>⏱️</span><span id="mobTimerTxt">02:00</span></button>
+  <button class="dock-btn gold" onclick="toggleAllAnswers()" id="mobAnsBtn"><span>👁️</span><span>الإجابات</span></button>
+</nav>
+
+<main class="container">
+  <div class="scope-banner">
+    <div><strong>التحديد المقرر:</strong> د. محمد رجب (١٣–٤٤) + د. عمر أمين (١٧٥–٢٣٣)</div>
+    <div class="id-note"><strong>Tips:</strong> Tulis jawaban Anda dulu atau klik <em>"عرض الإجابة"</em> untuk melihat versi <strong>Mudah Dihafal (Kuning)</strong> &amp; versi <strong>Kitab (Teal)</strong>.</div>
+  </div>
+  <div class="tabs" id="tabsBar"></div>
+  <div id="examContainer"></div>
+</main>
+<script>
+const EXAMS = [{"title": "النموذج الأول — السعي واليتيم والتعدد والفاحشة", "term": "تدريب امتحانات الفصل الدراسي الأول", "questions": [{"id": "t1-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "تكلَّم عن أحكام السعي بين الصفا والمروة في ضوء قوله تعالى: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾ [البقرة: ١٥٨]، مبينًا أقوال العلماء في حكمه، وحكم السعي راكبًا، وحكم السعي بغير طهارة.", "pageRef": "ص ٣٩ – ٤٤", "easyHtml": "<ul><li><strong>حكم السعي (٣ أقوال):</strong> قيل <strong>ركن</strong> لا يصح الحج إلا به، وقيل <strong>واجب</strong> يُجبر بدم، وقيل <strong>تطوع/سنة</strong>.</li><li><strong>سعي الراكب:</strong> قيل يُكره لغير عذر، وقيل يُجزئ لعموم الآية، وقيل يعيد بمكة أو عليه دم.</li><li><strong>السعي بغير طهارة:</strong> الجمهور على أنه <strong>يجزئ</strong> لعموم الآية وعدم اشتراط الطهارة فيه كالطواف.</li></ul>", "answerHtml": "<ul><li><strong>حكم السعي بين الصفا والمروة:</strong> اختلف العلماء على ثلاثة أقوال: (١) أنه <strong>ركن</strong> من أركان الحج لا يصح إلا به؛ (٢) أنه <strong>واجب</strong> من تركه فعليه دم؛ (٣) أنه <strong>سنة وتطوع</strong> لا يجب ولا دم فيه (تمسكًا بظاهر: فلا جناح عليه).</li><li><strong>سعي الراكب:</strong> كُره لغير عذر عند طائفة، وأجازه آخرون لعموم الآية: ﴿فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا﴾، وقيل إن كان بمكة أعاد وإلا فعليه دم.</li><li><strong>السعي بغير طهارة:</strong> ذهب الجمهور إلى أنه <strong>يجزئ</strong> بغير وضوء لعموم الآية، ولأن الطهارة إنما تُشترط في الطواف بالبيت.</li></ul>", "idHelp": "Sesuai catatan Dr. Rojab, cukup kuasai qaulnya: (1) Hukum Sa'i: rukun vs wajib vs sunnah; (2) Naik kendaraan: makruh tanpa uzur vs sah; (3) Tanpa wudhu: jumhur menyatakan sah."}, {"id": "t1-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب كتابةً):", "degree": "٢٥ درجة", "items": [{"id": "t1-tf1", "statement": "١- المراد بالنفقة في سياق مدح المؤمنين أول سورة البقرة يقتصر على الزكاة المفروضة فقط باتفاق العلماء.", "pageRef": "ص ١٧", "easyHtml": "<strong>خطأ:</strong> اختلف العلماء في المراد بها؛ فقيل الزكاة المفروضة، وقيل النفقة على الأهل، وقيل عموم الإنفاق في الخير.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. اختلف المفسرون في المراد بـ﴿وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ﴾ على أقوال: الزكاة المفروضة، أو النفقة على الأهل، أو كل وجوه البر والصدقات.", "idHelp": "Salah. Ada khilaf: zakat wajib, nafkah keluarga, atau seluruh infak kebaikan."}, {"id": "t1-tf2", "statement": "٢- أجمع العلماء على أن الشهداء أحياء عند ربهم حقيقةً ويرزقون، وأن النهي عن قول «أموات» لتعظيم شأنهم.", "pageRef": "ص ٣٦ – ٣٨", "easyHtml": "<strong>صح:</strong> الشهداء أحياء عند ربهم حياة حقيقية برزخية يرزقون فيها.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. أثبت الله لهم الحياة والرزق والنعيم عنده سبحانه وتعالى.", "idHelp": "Benar. Para syuhada hidup hakiki di sisi Allah dan diberi rezeki."}, {"id": "t1-tf3", "statement": "٣- يجوز للرجل عند أمن الجَور أن يتزوج بأكثر من أربع حرائر في وقت واحد.", "pageRef": "ص ١٨٦ – ١٨٩", "easyHtml": "<strong>خطأ:</strong> أقصى حد للتعدد أربع زوجات حرائر فقط، ولا يجوز الزيادة عليهن.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. أباح الله التعدد إلى أربع زوجات فقط بشرط العدل، وحرم ما زاد على الأربع.", "idHelp": "Salah. Batas maksimal poligami adalah 4 istri merdeka dengan syarat adil."}, {"id": "t1-tf4", "statement": "٤- يجب اختبار اليتيم في دينه وعقله وحسن تصرفه في المال قبل دفع ماله إليه عند البلوغ.", "pageRef": "ص ١٩٩ – ٢٠٨", "easyHtml": "<strong>صح:</strong> يُختبر اليتيم قبل البلوغ وبعده حتى يُؤنس منه الرشد فيُدفع إليه ماله.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. لقوله تعالى: ﴿وَابْتَلُوا الْيَتَامَى حَتَّى إِذَا بَلَغُوا النِّكَاحَ فَإِنْ آنَسْتُمْ مِنْهُمْ رُشْدًا فَادْفَعُوا إِلَيْهِمْ أَمْوَالَهُمْ﴾.", "idHelp": "Benar. Anak yatim harus diuji kedewasaannya (rusyd) sebelum hartanya diserahkan."}, {"id": "t1-tf5", "statement": "٥- أجمع الفقهاء على أن الزنا يُثبت حرمة المصاهرة كالنكاح الصحيح بلا خلاف.", "pageRef": "ص ٢٢٨", "easyHtml": "<strong>خطأ:</strong> اختلف العلماء في ذلك؛ فمنهم من أثبت حرمة المصاهرة بالزنا، ومنهم من قصرها على النكاح الصحيح.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. اختلف الفقهاء في الزنا هل تثبت به حرمة المصاهرة أم لا؛ فأثبتها الحنفية ومالك في رواية، ونفاها الشافعي لأن لفظ النكاح في عرف الشرع هو العقد.", "idHelp": "Salah. Ada khilaf: Hanafiyah menetapkan hurmatul mushaharah karena zina, Syafi'iyah tidak (hanya dengan akad nikah)."}]}, {"id": "t1-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "في أوائل سورة النساء [الآيات ٢–٣]، وضِّح: (١) حكم أكل مال اليتيم وما يباح للولي الفقير منه، (٢) حكم تعدد الزوجات وشروطه، (٣) القولين في معنى قوله تعالى: ﴿ذَلِكَ أَدْنَى أَلَّا تَعُولُوا﴾.", "pageRef": "ص ١٧٦ – ١٨٩", "easyHtml": "<ul><li><strong>أكل مال اليتيم:</strong> حرام وكبيرة، وللولي الغني أن يستعفف، وللفقير أن يأكل بالمعروف قدر حاجته أو أجرة عمله.</li><li><strong>التعدد وشروطه:</strong> مباح إلى أربع بشرط <strong>أمن الجَور والقدرة على العدل</strong> في المبيت والنفقة.</li><li><strong>معنى ﴿أَلَّا تَعُولُوا﴾ (قولان):</strong> (١) ألا تجوروا وتميلوا عن الحق، (٢) ألا يكثر عيالكم فتفتقروا.</li></ul>", "answerHtml": "<ul><li><strong>أكل مال اليتيم:</strong> يحرم خلط مال اليتيم بمال الولي بقصد أكله ظلمًا، ويُباح للولي الفقير أن يأكل بالمعروف بقدر عمله أو حاجته دون إسراف، أما الغني فيستعفف.</li><li><strong>حكم التعدد:</strong> إباحة التعدد إلى أربع زوجات بشرط القدرة على العدل في القسم والنفقة، فإن خاف الظلم اقتصر على واحدة.</li><li><strong>معنى ﴿ذَلِكَ أَدْنَى أَلَّا تَعُولُوا﴾ (ص ١٨٨):</strong> اختلف فيه على قولين: (أ) ألا تجوروا عن الحق وتميلوا (وهو قول الجمهور)، (ب) ألا يكثر عيالكم (من عال يعول إذا كثر عياله).</li></ul>", "idHelp": "3 Poin Surah An-Nisa 2-3: (1) Haram makan harta yatim, wali fakir boleh secukupnya; (2) Poligami maks 4 syarat adil; (3) Makna 'alla ta'ulu': tidak berbuat zalim atau tidak banyak tanggungan."}, {"id": "t1-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "t1-sq1", "prompt": "١- ما المراد بقوله تعالى: ﴿وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا﴾ [البقرة: ٣١]؟ اذكر أهم الأقوال فيها بإيجاز.", "pageRef": "ص ٢٤ – ٢٩", "easyHtml": "قيل: أسماء <strong>المخلوقات كلها</strong> وخواصها، وقيل: أسماء <strong>ذريته والملائكة</strong>، وقيل: <strong>اللغات كلها</strong>.", "answerHtml": "اختلف المفسرون في المراد بالأسماء على أقوال: (١) أسماء كل شيء من المخلوقات وصفاتها ومنافعها؛ (٢) أسماء الملائكة وذريته؛ (٣) اللغات والكلام كله الذي يتخاطب به الناس.", "idHelp": "Qaul tentang 'Al-Asma' kullaha': nama seluruh makhluk & sifatnya, atau nama keturunan & malaikat, atau seluruh bahasa."}, {"id": "t1-sq2", "prompt": "٢- ما حكم الصداق (المهر) في النكاح، وهل يجوز للزوجة أن تهب شيئًا منه لزوجها عن طيب نفس؟", "pageRef": "ص ١٩٠ – ١٩٣", "easyHtml": "الصداق <strong>واجب</strong> للزوجة على زوجها، ويجوز لها أن <strong>تهب له منه</strong> إذا كانت رشيدة راضية عن طيب نفس.", "answerHtml": "الصداق حق واجب للمرأة بمجرد العقد، ويجب دفعه إليها نحلةً وعطيةً، وإذا وهبت منه شيئًا لزوجها عن طيب نفسٍ وكانت بالغة رشيدة جاز له أكله هنيئًا مريئًا.", "idHelp": "Mahar wajib dibayar suami; istri yang sudah baligh-rasyid boleh menghadiahkannya kembali dengan kerelaan hati."}, {"id": "t1-sq3", "prompt": "٣- ما المقصود بالسفهاء في قوله تعالى: ﴿وَلَا تُؤْتُوا السُّفَهَاءَ أَمْوَالَكُمُ﴾ [النساء: ٥]؟ وما حكم الحجر على السفيه؟", "pageRef": "ص ١٩٤ – ١٩٨", "easyHtml": "<strong>السفهاء:</strong> المبذرون لأموالهم (ويشمل الصبيان والنساء المبذرات).<br><strong>الحكم:</strong> يُحجر على السفيه في ماله ويُمنع من التصرف فيه حفظًا لماله.", "answerHtml": "السفهاء هم الذين يبذرون أموالهم في غير مصلحة، وقيل يدخل فيهم الصغار والمبذرون. واختلف في الحجر على السفيه البالغ؛ وذهب الجمهور إلى وجوب الحجر عليه ومنعه من التصرف الضار في ماله.", "idHelp": "Sufaha' = orang yang boros/tidak cakap kelola harta. Jumhur mewajibkan al-hajr (pembekuan hak kelola harta) atasnya."}, {"id": "t1-sq4", "prompt": "٤- ما عقوبة إتيان الفاحشة في أول سورة النساء [الآيتان ١٥–١٦]، وبمَ نُسخت؟", "pageRef": "ص ٢٠٩ – ٢١٦", "easyHtml": "كانت عقوبة النساء <strong>الحبس في البيوت</strong> حتى الموت، وعقوبة الرجال <strong>الأذى والتعيير</strong>؛ ثم نُسختا بـ<strong>آية الجلد [النور: ٢] للبكر، والرجم للثيب</strong>.", "answerHtml": "كانت العقوبة في صدر الإسلام الحبس في البيوت للنساء والأذى بالقول والفعل للرجال إلى أن يجعل الله لهن سبيلًا، ثم نُسخ ذلك بالحدود الثابتة: مائة جلدة للبكر في سورة النور، والرجم للمحصن في السنة.", "idHelp": "Hukuman awal di An-Nisa 15-16: kurungan seumur hidup (wanita) & celaan (pria), lalu dinasakh oleh ayat cambuk 100x (belum menikah) dan rajam (sudah menikah)."}, {"id": "t1-sq5", "prompt": "٥- ما المقصود بـ«عضل النساء» في قوله تعالى: ﴿لَا يَحِلُّ لَكُمْ أَنْ تَرِثُوا النِّسَاءَ كَرْهًا وَلَا تَعْضُلُوهُنَّ﴾ [النساء: ١٩]، وما حكمه؟", "pageRef": "ص ٢١٧ – ٢٢٥", "easyHtml": "<strong>العضل:</strong> منع المرأة من التزوج أو التضييق عليها لتفتدي بمالها.<br><strong>حكمه:</strong> حرام بإجماع العلماء، وإذا عضل الولي انتقلت الولاية إلى القاضي.", "answerHtml": "العضل هو التضييق على المرأة ومنعها من الزواج بالكفء أو إمساك الزوج لها ضرارًا لتفتدي منه بمالها، وهو محرم شرعًا، ويزول به حق الولي العاضل إلى السلطان/القاضي.", "idHelp": "'Adhl = menghalangi wanita menikah atau mempersulit istri agar mau menebus dirinya dengan harta. Hukumnya haram."}]}]}, {"title": "النموذج الثاني — المحرمات من النساء وبقية سورة البقرة والنساء", "term": "تدريب شامل لبقية التحديد", "questions": [{"id": "t2-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "اذكر أقسام المحرمات من النساء الواردة في آية التحريم [النساء: ٢٢–٢٤]، مبينًا أمثلة كل قسم، وحكم نكاح زوجة الأب.", "pageRef": "ص ٢٢٦ – ٢٣٣", "easyHtml": "<ul><li><strong>المحرمات بالنسب (٧):</strong> الأم، البنت، الأخت، العمة، الخالة، بنت الأخ، بنت الأخت.</li><li><strong>المحرمات بالرضاع:</strong> كل من تحرم بالنسب تحرم بالرضاع (كالأم والأخت من الرضاع).</li><li><strong>المحرمات بالمصاهرة (٤):</strong> زوجة الأب، زوجة الابن، أم الزوجة، بنت الزوجة (الربيبة إذا دخل بأمها).</li><li><strong>نكاح زوجة الأب:</strong> حرام أبدًا ومقتٌ وعمل جاهلي قبيح.</li></ul>", "answerHtml": "<ul><li><strong>المحرمات بالنسب (سبع):</strong> الأمهات، البنات، الأخوات، العمات، الخالات، بنات الأخ، بنات الأخت.</li><li><strong>المحرمات بالرضاع:</strong> يحرم من الرضاع ما يحرم من النسب؛ فالأم المرضعة والأخت من الرضاع محرمتان.</li><li><strong>المحرمات بالمصاهرة:</strong> منكوحة الأب (نكاح المقت الجاهلي)، وحليلة الابن، وأم الزوجة (بمجرد العقد)، وبنت الزوجة (بشرط الدخول بالأم).</li><li><strong>المحرمات جمعًا:</strong> الجمع بين الأختين في النكاح، وبين المرأة وعمتها أو خالتها.</li></ul>", "idHelp": "3 Kategori Mahram Mu'abbad di An-Nisa 22-24: Nasab (7), Radho'ah (sama dgn nasab), Mushaharah (istri ayah, istri anak, ibu istri, anak tiri jika sudah dukhul)."}, {"id": "t2-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب كتابةً):", "degree": "٢٥ درجة", "items": [{"id": "t2-tf1", "statement": "١- موقف الإسلام في التعامل مع المنافقين في الدنيا معاملتهم بظاهر إسلامهم مع إرجاء باطنهم إلى الله تعالى.", "pageRef": "ص ١٧ – ٢٠", "easyHtml": "<strong>صح:</strong> تجري عليهم أحكام الإسلام في الدنيا بناءً على ظاهرهم، وحساب سرائرهم على الله.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. فالنبي ﷺ كان يعاملهم بالظاهر ويكِل سرائرهم إلى الله تعالى.", "idHelp": "Benar. Munafik diperlakukan sesuai zahir keislamannya di dunia, batinnya diserahkan kepada Allah."}, {"id": "t2-tf2", "statement": "٢- الامتنان على الأنام بنعم الخلق والرزق في سورة البقرة جاء تمهيدًا للأمر بعبادة الله وحده.", "pageRef": "ص ٢١ – ٢٢", "easyHtml": "<strong>صح:</strong> ذكر الله نعمه في البقرة [٢١–٢٢] ليستدل بها على وجوب عبادته وحده.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. ذكَّرهم بخلقهم وخلق السماء والأرض وإنزال الماء ليوحدوه في العبادة.", "idHelp": "Benar. Penyebutan nikmat penciptaan menjadi argumen kewajiban tauhid."}, {"id": "t2-tf3", "statement": "٣- النعي على الذين ينقضون عهد الله من بعد ميثاقه يختص بأهل الكتاب فقط ولا يشمل غيرهم.", "pageRef": "ص ٢٣", "easyHtml": "<strong>خطأ:</strong> يشمل كل من نقض عهد الله بالفطرة أو الميثاق من الكفار والمنافقين.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. الوعيد عام يشمل كل من نقض عهد الله الذي أخذه على خلقه بالإيمان والطاعة.", "idHelp": "Salah. Mencakup seluruh manusia yang mengingkari janji fitrah/tauhid kepada Allah."}, {"id": "t2-tf4", "statement": "٤- يجوز للولي الغني أن يأخذ من مال اليتيم أجرًا بغير حاجة متى شاء.", "pageRef": "ص ١٩٩ – ٢٠٨", "easyHtml": "<strong>خطأ:</strong> الولي الغني يجب عليه الاستعفاف، ولا يأخذ من مال اليتيم شيئًا.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. لقوله تعالى: ﴿وَمَنْ كَانَ غَنِيًّا فَلْيَسْتَعْفِفْ﴾، وإنما يأكل الفقير بالمعروف فقط.", "idHelp": "Salah. Wali yang kaya wajib menahan diri (istiffaf), tidak boleh mengambil harta yatim."}, {"id": "t2-tf5", "statement": "٥- يشترط في جواز التعدد العدل المادي (في النفقة والمبيت)، لا العدل القلبي الذي لا يملكه الإنسان.", "pageRef": "ص ١٨٦ – ١٨٩", "easyHtml": "<strong>صح:</strong> العدل الواجب هو العدل الظاهر في النفقة والمبيت، لا المحبة القلبية.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>. لأن المحبة القلبية خارجة عن طاقة البشر، أما العدل المادي في المبيت والنفقة فواجب ومقدور.", "idHelp": "Benar. Keadilan yang diwajibkan adalah keadilan lahiriah (nafkah & giliran), bukan kecenderungan hati."}]}, {"id": "t2-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "تكلَّم بإيجاز عن تذكير الله لبني إسرائيل بإنعامه عليهم في سورة البقرة [ص ٣٠–٣٥]، ثم وضِّح كيف استنبط ابن الفرس حكم صداق اليتيمة من قوله تعالى: ﴿وَإِنْ خِفْتُمْ أَلَّا تُقْسِطُوا فِي الْيَتَامَى﴾ [النساء: ٣].", "pageRef": "ص ٣٠ – ٣٥، ١٨٠ – ١٨٥", "easyHtml": "<ul><li><strong>تذكير بني إسرائيل (ص ٣٠–٣٥):</strong> ذكّرهم الله بنعمه عليهم (كإنجائهم من فرعون) وأمرهم بالوفاء بعهده، والإيمان بالقرآن، وإقامة الصلاة، وإيتاء الزكاة، وعدم كتمان الحق.</li><li><strong>صداق اليتيمة (ص ١٨٠–١٨٥):</strong> كان الولي يتزوج اليتيمة التي في حجره ويظلمها في مهرها؛ فنهى الله عن ذلك، وأوجب إعطاءها <strong>صداق مثلها</strong> كاملًا أو الزواج من غيرها.</li></ul>", "answerHtml": "<ul><li><strong>تذكير بني إسرائيل بإنعامه (ص ٣٠–٣٥):</strong> ذكّرهم الله سبحانه بنعمه الدينية والدنيوية ليؤمنوا بمحمد ﷺ، وأمرهم بأربع خصال: الوفاء بعهد الله، والإيمان بالقرآن المصدق لما معهم، وألا يشتروا بآياته ثمنًا قليلًا، وأن يقيموا الصلاة ويؤتوا الزكاة.</li><li><strong>صداق اليتيمة (ص ١٨٠–١٨٥):</strong> نزلت الآية في الولي يكون في حجره يتيمة ذات مال وجمال فيتزوجها ولا يقسط في صداقها؛ فأمرهم الله إن خافوا ظلمها في مهرها أن ينكحوا غيرها من النساء، فلا يجوز بخسها صداق مثلها.</li></ul>", "idHelp": "Bagian 1: Pengingat nikmat kepada Bani Israil agar beriman pada Nabi ﷺ & tidak menyembunyikan kebenaran. Bagian 2: Wali dilarang menikahi anak yatim asuhannya dengan mengurangi maharnya; harus memberi mahar mitsil."}, {"id": "t2-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "t2-sq1", "prompt": "١- ما المقصود بـ«تأويل التطوع بالخير» في قوله تعالى: ﴿وَمَنْ تَطَوَّعَ خَيْرًا﴾ [البقرة: ١٥٨] على قول من يوجب السعي ومن لا يوجبه؟", "pageRef": "ص ٤٢", "easyHtml": "على قول من <strong>لا يوجبه</strong>: من تطوع بالسعي بينهما؛ وعلى قول من <strong>يوجبه</strong>: من تطوع بحج أو عمرة نفل بعد الفريضة أو زاد خيرًا.", "answerHtml": "على قول من لا يوجب السعي معناه: من تطوع بالسعي بين الصفا والمروة؛ وعلى قول من أوجبه معناه: من تطوع بحج أو عمرة بعد حجة الفريضة، أو زاد برًّا في الأعمال الصالحة.", "idHelp": "Bagi yang menilai Sa'i sunnah: maksudnya sukarela mengerjakan Sa'i. Bagi yang menilai Sa'i wajib/rukun: maksudnya haji/umrah sunnah atau amal kebaikan lain."}, {"id": "t2-sq2", "prompt": "٢- متى يُدفع المال إلى اليتيم؟ وما معنى «فَإِنْ آنَسْتُمْ مِنْهُمْ رُشْدًا»؟", "pageRef": "ص ١٩٩ – ٢٠٥", "easyHtml": "يُدفع عند اجتماع أمرين: <strong>البلوغ (النكاح)</strong> و<strong>إيناس الرشد</strong> (أي العلم بصلاحه في دينه وماله).", "answerHtml": "يُدفع المال إلى اليتيم بشرطين متلازمين: بلوغ الحلم (بلوغ النكاح)، وثبوت الرشد بالتجربة والاختبار؛ ومعنى «آنستم منهم رشدًا»: أبصرتم وعلمتم منهم حسن التصرف في المال وصلاح الدين.", "idHelp": "Diserahkan jika terpenuhi 2 syarat: baligh dan rusyd (teruji cakap mengelola harta & agamanya baik)."}, {"id": "t2-sq3", "prompt": "٣- ما شروط إقامة حد الزنا من حيث عدد الشهود وصفة الشهادة كما ذكره ابن الفرس؟", "pageRef": "ص ٢١١ – ٢١٢", "easyHtml": "لا يثبت الحد إلا بـ<strong>أربعة شهداء رجال عدول</strong>، يشهدون بمعاينة الفعل صراحةً (كالمرود في المكحلة).", "answerHtml": "لا خلاف بين العلماء أن حد الزنا لا يُقام بأقل من أربعة شهداء رجال عدول، ويشترط تصريحهم بمعاينة الفعل كالمرود في المكحلة.", "idHelp": "Minimal 4 saksi laki-laki yang adil dan menyaksikan langsung perbuatannya dengan jelas."}, {"id": "t2-sq4", "prompt": "٤- ما حكم «نكاح المقت» (الزواج بزوجة الأب) في قوله تعالى: ﴿وَلَا تَنْكِحُوا مَا نَكَحَ آبَاؤُكُمْ﴾ [النساء: ٢٢]؟", "pageRef": "ص ٢٢٨", "easyHtml": "حرمه الإسلام تحريمًا مؤبدًا وسماه فاحشةً ومقتًا، بعد أن كان شائعًا في الجاهلية.", "answerHtml": "كان من عادات الجاهلية أن يتزوج الرجل امرأة أبيه بعد وفاته وكانوا يسمونه «نكاح المقت»، فأبطله الإسلام وحرمه تحريمًا أبديًا.", "idHelp": "Nikah Maqt (menikahi janda ayah) adalah tradisi jahiliyah yang diharamkan selamanya oleh Islam."}, {"id": "t2-sq5", "prompt": "٥- ما حكم أكل اليتيم ومخالطة ماله بمال الولي بنية الإصلاح؟", "pageRef": "ص ١٧٦ – ١٧٩", "easyHtml": "يجوز خلط ماله بمال الولي إذا كان القصد <strong>الإصلاح والتعاون</strong> دون أكل ماله ظلمًا.", "answerHtml": "النهي الوارد في الآية متوجه إلى أكل مال اليتيم ظلمًا بضمه إلى مال الولي، أما خلطه على وجه الإصلاح والرفق باليتيم فجائز مشروع.", "idHelp": "Mencampur harta anak yatim untuk tujuan perbaikan/kemaslahatan diperbolehkan; yang haram adalah memakannya secara zalim."}]}]}];
+const SUBJECT_AR = "تفسير آيات الأحكام (أحكام القرآن لابن الفرس)";
+const CODE = "١٢١٤";
+let activeTab = 0;
+let allAnswersShown = false;
+let timerSeconds = 7200;
+let timerInterval = null;
+
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = EXAMS.map((ex, i) => `
+    <button class="tab-btn ${i === activeTab ? 'active' : ''}" onclick="switchTab(${i})">
+      <span class="t-title">${ex.title}</span>
+      <span class="t-sub">${ex.term}</span>
+    </button>
+  `).join('');
+}
+function switchTab(idx) {
+  activeTab = idx; allAnswersShown = false;
+  document.getElementById('toggleAllBtn').innerText = '👁️ إظهار كل الإجابات';
+  renderTabs(); renderExam();
+}
+function renderExam() {
+  const exam = EXAMS[activeTab];
+  let html = `
+    <div class="exam-sheet">
+      <div class="azhar-header">
+        <table>
+          <tr><th>جامعة الأزهر</th><th>المادة</th><td>${SUBJECT_AR}</td><th>كود المادة</th><td>${CODE}</td></tr>
+          <tr><th>كلية الشريعة والقانون بالقاهرة</th><th>الفرقة / الشعبة</th><td>الأولى — شريعة إسلامية</td><th>الزمن / الدرجة</th><td>ساعتان / (١٠٠) درجة</td></tr>
+        </table>
+        <div class="azhar-banner">${exam.title} — ${exam.term}</div>
+      </div>
+      <div class="bismillah"><span>أجب عما يأتي:</span><span style="font-size:0.9rem;font-family:'Cairo',sans-serif;color:var(--muted);">الدرجة الكلية: ١٠٠ درجة (٤ أسئلة × ٢٥ درجة)</span></div>
+  `;
+  exam.questions.forEach((q) => {
+    if (q.type === 'essay') {
+      html += `
+        <div class="q-block">
+          <div class="q-head"><div class="q-title"><strong>${q.header}</strong> ${q.prompt}</div><span class="q-deg">${q.degree}</span></div>
+          <textarea class="practice-area" placeholder="اكتب محاولة إجابتك هنا للتدريب..."></textarea>
+          <div class="q-actions">
+            <button class="ans-toggle" onclick="toggleBox('ans-${q.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+            <button class="id-toggle" onclick="toggleBox('id-${q.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+          </div>
+          <div class="answer-box" id="ans-${q.id}">
+            <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ (المعنى الواضح)</span><div class="easy-text">${q.easyHtml}</div></div>
+            <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${q.pageRef}</span>
+            <div class="answer-text">${q.answerHtml}</div>
+          </div>
+          <div class="id-box" id="id-${q.id}"><strong>Panduan Makna:</strong> ${q.idHelp}</div>
+        </div>`;
+    } else {
+      html += `<div class="q-block"><div class="q-head"><div class="q-title"><strong>${q.header}</strong></div><span class="q-deg">${q.degree}</span></div>`;
+      q.items.forEach((it) => {
+        const titleTxt = it.statement || it.prompt;
+        html += `
+          <div class="subq-card">
+            <div class="subq-title">${titleTxt}</div>
+            <textarea class="practice-area" style="min-height:64px;" placeholder="اكتب إجابتك هنا للتدريب..."></textarea>
+            <div class="q-actions">
+              <button class="ans-toggle" onclick="toggleBox('ans-${it.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+              <button class="id-toggle" onclick="toggleBox('id-${it.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+            </div>
+            <div class="answer-box" id="ans-${it.id}">
+              <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ</span><div class="easy-text">${it.easyHtml}</div></div>
+              <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${it.pageRef}</span>
+              <div class="answer-text">${it.answerHtml}</div>
+            </div>
+            <div class="id-box" id="id-${it.id}"><strong>Inti Makna:</strong> ${it.idHelp}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+  });
+  html += `</div>`;
+  document.getElementById('examContainer').innerHTML = html;
+}
+function toggleBox(id) { const el = document.getElementById(id); if (el) el.classList.toggle('open'); }
+function toggleAllAnswers() {
+  allAnswersShown = !allAnswersShown;
+  document.querySelectorAll('.answer-box').forEach((el) => el.classList.toggle('open', allAnswersShown));
+  document.getElementById('toggleAllBtn').innerText = allAnswersShown ? '🙈 إخفاء الإجابات' : '👁️ إظهار كل الإجابات';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timerBtn');
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.innerText = '▶ استئناف'; }
+  else {
+    btn.innerText = '⏸ إيقاف';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) timerSeconds--;
+      const h = String(Math.floor(timerSeconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((timerSeconds%3600)/60)).padStart(2,'0');
+      const s = String(timerSeconds%60).padStart(2,'0');
+      document.getElementById('timerDisplay').innerText = `${h}:${m}:${s}`;
+      const mob = document.getElementById('mobTimerTxt');
+      if (mob) mob.innerText = `${h}:${m}`;
+    }, 1000);
+  }
+}
+renderTabs(); renderExam();
+</script>
+</body>
+</html>

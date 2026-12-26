@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة امتحان اللغة العربية: النحو والصرف — BISMILLAH NAJJAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a09;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --primary: #2dd4bf;
+      --gold: #fbbf24;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      padding-bottom: 92px;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(251, 191, 36, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.14) 0%, transparent 50%);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 16, 14, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kaf-logo {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #041d17; font-weight: 800; padding: 4px 10px; border-radius: 9px;
+      font-family: monospace; font-size: 0.85rem; text-decoration: none;
+    }
+    .brand-badge { background: rgba(251,191,36,0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.35); font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .brand-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06);
+      color: #fff; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #1c1608; border-color: var(--gold); }
+    .btn-gold:hover { color: #1c1608; filter: brightness(1.06); }
+    .timer-pill { background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-family: monospace; font-weight: 700; direction: ltr; color: var(--primary); }
+    .container { max-width: 1000px; margin: 22px auto 40px; padding: 0 14px; }
+    .scope-banner {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border); border-right: 4px solid var(--gold);
+      backdrop-filter: blur(18px); border-radius: 16px; padding: 14px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem;
+    }
+    .scope-banner .id-note { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.82rem; color: var(--muted); direction: ltr; text-align: left; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1 1 240px; background: var(--surface); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px); border-radius: 16px; padding: 13px 16px; cursor: pointer;
+      font-family: inherit; text-align: right; color: var(--ink); transition: 0.2s;
+    }
+    .tab-btn.active { border-color: var(--primary); background: rgba(45, 212, 191, 0.12); box-shadow: 0 8px 24px rgba(45,212,191,0.12); }
+    .tab-btn .t-title { font-size: 1rem; font-weight: 800; color: var(--primary); display: block; }
+    .tab-btn .t-sub { font-size: 0.8rem; color: var(--muted); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .exam-sheet {
+      background: linear-gradient(155deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border); backdrop-filter: blur(22px);
+      border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .azhar-header { border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; overflow-x: auto; margin-bottom: 20px; background: rgba(0,0,0,0.25); }
+    .azhar-header table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .azhar-header th, .azhar-header td { border: 1px solid rgba(255,255,255,0.14); padding: 7px 10px; text-align: center; }
+    .azhar-header th { background: rgba(45,212,191,0.1); color: var(--primary); font-weight: 800; }
+    .azhar-banner { background: rgba(251,191,36,0.08); color: var(--gold); text-align: center; padding: 8px 12px; font-weight: 800; font-size: 0.96rem; border-top: 1px solid rgba(255,255,255,0.14); }
+    .bismillah { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .q-block { background: rgba(0,0,0,0.24); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.2rem; font-weight: 700; color: #fff; flex: 1 1 260px; }
+    .q-deg { white-space: nowrap; background: rgba(251,191,36,0.14); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); border-radius: 999px; padding: 2px 12px; font-size: 0.82rem; font-weight: 800; }
+    .subq-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .subq-title { font-family: 'Amiri', 'Cairo', serif; font-size: 1.14rem; font-weight: 700; color: #f8fafc; }
+    .practice-area {
+      width: 100%; min-height: 74px; border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 10px 14px; font-family: 'Cairo', 'Amiri', sans-serif; font-size: 0.94rem;
+      resize: vertical; background: rgba(0,0,0,0.32); color: #fff; margin-top: 10px;
+    }
+    .practice-area::placeholder { color: #64748b; }
+    .practice-area:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .ans-toggle { background: linear-gradient(135deg, var(--primary), #14b8a6); color: #04201a; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .id-toggle { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--glass-border); border-radius: 10px; padding: 7px 13px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .easy-box { background: rgba(251, 191, 36, 0.11); border: 1px solid rgba(251, 191, 36, 0.35); border-right: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .easy-label { display: inline-block; background: var(--gold); color: #1c1608; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+    .easy-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.13rem; line-height: 1.9; color: #fef3c7; }
+    .easy-text ul { margin: 4px 0; padding-right: 20px; }
+    .answer-box { display: none; margin-top: 12px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.28); border-right: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px; }
+    .answer-box.open { display: block; }
+    .answer-label { display: inline-block; background: var(--primary); color: #04201a; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .page-chip { display: inline-block; background: rgba(0,0,0,0.35); color: var(--primary); border: 1px solid rgba(45,212,191,0.3); font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-right: 6px; }
+    .answer-text { font-family: 'Amiri', 'Cairo', serif; font-size: 1.1rem; line-height: 1.9; color: #e2e8f0; }
+    .answer-text ul, .answer-text ol { margin: 6px 0; padding-right: 22px; }
+    .id-box { display: none; margin-top: 10px; background: rgba(0,0,0,0.32); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 11px 14px; direction: ltr; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem; color: #cbd5e1; }
+    .id-box.open { display: block; }
+
+    .mobile-dock { display: none; }
+    @media (max-width: 720px) {
+      .topbar .controls { display: none; }
+      .exam-sheet { padding: 14px 12px; border-radius: 18px; }
+      .q-block { padding: 12px; }
+      .subq-card { padding: 12px; }
+      .mobile-dock {
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+        width: calc(100% - 24px); max-width: 440px; z-index: 900;
+        display: flex; justify-content: space-around; align-items: center; gap: 6px;
+        padding: 9px 10px; border-radius: 24px;
+        background: rgba(16, 23, 21, 0.62);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18);
+      }
+      .dock-btn {
+        background: transparent; border: none; color: #cbd5e1;
+        font-family: inherit; font-size: 0.72rem; font-weight: 700;
+        padding: 6px 10px; border-radius: 12px; cursor: pointer; text-decoration: none;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+      }
+      .dock-btn.accent { color: var(--primary); background: rgba(45,212,191,0.12); }
+      .dock-btn.gold { color: var(--gold); }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="brand">
+    <a href="../index.html" class="kaf-logo">KAF</a>
+    <a href="../index.html" class="btn">← بوابة BISMILLAH NAJJAH</a>
+    <span class="brand-badge">محاكاة الامتحان ١٠٠٪</span>
+    <div>
+      <div class="brand-title">تدريبات امتحان: اللغة العربية: النحو والصرف (كود ١٢١٢)</div>
+      <div class="brand-sub">Nahwu (5–61, 67–112) & Shorof (121–152, 153–185)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="timer-pill" id="timerDisplay">02:00:00</div>
+    <button class="btn" onclick="toggleTimer()" id="timerBtn">▶ بدء المؤقت</button>
+    <button class="btn btn-gold" onclick="toggleAllAnswers()" id="toggleAllBtn">👁️ إظهار كل الإجابات</button>
+  </div>
+</header>
+
+<nav class="mobile-dock" aria-label="Mobile Glass Backdoor">
+  <a href="../index.html" class="dock-btn"><span>🏠</span><span>Portal</span></a>
+  <button class="dock-btn accent" onclick="toggleTimer()" id="mobTimerBtn"><span>⏱️</span><span id="mobTimerTxt">02:00</span></button>
+  <button class="dock-btn gold" onclick="toggleAllAnswers()" id="mobAnsBtn"><span>👁️</span><span>الإجابات</span></button>
+</nav>
+
+<main class="container">
+  <div class="scope-banner">
+    <div><strong>التحديد المقرر:</strong> النحو: د. علي النجار ود. حسين سليمان | الصرف: د. ياسين مهدي ود. عبد الجليل</div>
+    <div class="id-note"><strong>Tips:</strong> Tulis jawaban Anda dulu atau klik <em>"عرض الإجابة"</em> untuk melihat versi <strong>Mudah Dihafal (Kuning)</strong> &amp; versi <strong>Kitab (Teal)</strong>.</div>
+  </div>
+  <div class="tabs" id="tabsBar"></div>
+  <div id="examContainer"></div>
+</main>
+<script>
+const EXAMS = [{"title": "النموذج الأول — مادة النحو (ص ٥–٦١، ٦٧–١١٢)", "term": "ملاحظة د. علي النجار: افهم السؤال وأجب على قدر المطلوب دون زيادة", "questions": [{"id": "n1-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "عرِّف الكلام عند النحاة، واذكر علامات الاسم، وعلامات الفعل، وعلامة الحرف باختصار (على قدر المطلوب فقط).", "pageRef": "ص ١٧ – ٢٦", "easyHtml": "<ul><li><strong>الكلام:</strong> اللفظ المركب المفيد بالوضع العربي.</li><li><strong>علامات الاسم:</strong> الجر، والتنوين، والنداء، ودخول (أل)، والإسناد إليه.</li><li><strong>علامات الفعل:</strong> قد، والسين، وسوف، وتاء التأنيث الساكنة، وتاء الفاعل، وياء المخاطبة، ونون التوكيد.</li><li><strong>علامة الحرف:</strong> عدم قبوله لعلامات الاسم ولا علامات الفعل.</li></ul>", "answerHtml": "<ul><li><strong>تعريف الكلام:</strong> هو اللفظ المركب المفيد فائدة يحسن السكوت عليها بالقصد العربي.</li><li><strong>علامات الاسم:</strong> (١) الجر (بالحرف أو الإضافة أو التبعية)؛ (٢) التنوين؛ (٣) النداء؛ (٤) دخول (أل)؛ (٥) الإسناد إليه (أهمها).</li><li><strong>علامات الفعل:</strong> قد، والسين، وسوف، وتاء التأنيث الساكنة، وتاء الفاعل، وياء المخاطبة، ونون التوكيد.</li><li><strong>علامة الحرف:</strong> هي علامة عدمية؛ أي ألا يقبل شيئًا من علامات الأسماء ولا علامات الأفعال.</li></ul>", "idHelp": "Ingat pesan Dr. Ali Najjar: jawab pas sesuai yang diminta! Definisi Kalam (Lafzh, Murakkab, Mufid, bil-Wadh'i), 5 tanda Isim, tanda Fi'il, dan tanda Huruf (tidak menerima keduanya)."}, {"id": "n1-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب):", "degree": "٢٥ درجة", "items": [{"id": "n1-tf1", "statement": "١- يُعرب المثنى بالألف رفعًا وبالياء نصبًا وجرًا، ومن شروط تثنية الاسم ألا يكون مركبًا إسناديًا.", "pageRef": "ص ٤٣ – ٤٦", "easyHtml": "<strong>صح:</strong> المثنى يُرفع بالألف ويُنصب ويُجر بالياء المفتوح ما قبلها، ولا يُثنى المركب الإسنادي.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.", "idHelp": "Benar. Mutsanna marfu' dengan Alif, manshub & majrur dengan Ya'."}, {"id": "n1-tf2", "statement": "٢- يُنصب جمع المؤنث السالم (الجمع بالألف والتاء) بالفتحة نيابةً عن الكسرة.", "pageRef": "ص ٥٢ – ٥٤", "easyHtml": "<strong>خطأ:</strong> يُنصب بالكسرة نيابةً عن الفتحة.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. الصواب أنه يُنصب <strong>بالكسرة نيابةً عن الفتحة</strong>، مثل: رأيتُ الطالباتِ.", "idHelp": "Salah. Jamak Mu'annats Salim dinashabkan dengan Kasrah sebagai pengganti Fathah."}, {"id": "n1-tf3", "statement": "٣- الأصل في الأسماء الإعراب، وتُبنى طائفة منها كالمضمرات وأسماء الإشارة والأسماء الموصولة.", "pageRef": "ص ٢٨ – ٣٦", "easyHtml": "<strong>صح:</strong> الأصل في الأسماء الإعراب، ولا يُبنى منها إلا ما أشبه الحرف.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.", "idHelp": "Benar. Hukum asal isim adalah mu'rab, dan sebagian mabni seperti dhamir, isim isyarah, dan isim maushul."}, {"id": "n1-tf4", "statement": "٤- تُرفع الأفعال الخمسة بثبوت النون، وتُنصب وتُجزم بحذف النون.", "pageRef": "ص ٥٨ – ٦٠", "easyHtml": "<strong>صح:</strong> مثل: يكتبون، لن يكتبوا، لم يكتبوا.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.", "idHelp": "Benar. Af'alul Khamsah rafa' dengan tsubut an-nun, nashab & jazm dengan hadzfu an-nun."}, {"id": "n1-tf5", "statement": "٥- تدخل «كان وأخواتها» على المبتدأ والخبر فتنصب المبتدأ وترفع الخبر.", "pageRef": "ص ١٠٣ – ١١١", "easyHtml": "<strong>خطأ:</strong> كان وأخواتها <strong>ترفع المبتدأ</strong> اسمًا لها و<strong>تنصب الخبر</strong> خبرًا لها.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. الصواب أنها ترفع المبتدأ ويُسمى اسمها، وتنصب الخبر ويُسمى خبرها (عكس إنّ وأخواتها).", "idHelp": "Salah. Kana wa akhwatuha merafa'kan mubtada dan menashabkan khabar."}]}, {"id": "n1-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "اذكر أنواع المعارف الستة مع التمثيل لكل نوع بمثال واحد، ثم اذكر شروط عمل «ما» المشبهة بـ«ليس» بإيجاز.", "pageRef": "ص ٦٨ – ٨٧، ١١٢ – ١١٤", "easyHtml": "<ul><li><strong>أنواع المعارف الستة:</strong> (١) الضمير (أنا)، (٢) العلم (محمد)، (٣) اسم الإشارة (هذا)، (٤) الاسم الموصول (الذي)، (٥) المعرف بأل (الرجل)، (٦) المضاف إلى معرفة (كتابُ زيدٍ).</li><li><strong>شروط عمل «ما» عمل ليس (٤):</strong> (١) ألا يتقدم خبرها على اسمها، (٢) ألا يتقدم معمول خبرها، (٣) ألا يُنتقض نفيها بـ«إلا»، (٤) ألا تُزاد بعدها «إنْ».</li></ul>", "answerHtml": "<ul><li><strong>أنواع المعارف الستة:</strong> (١) المضمر نحو: أنا، هو؛ (٢) العلم نحو: زيد، مكة؛ (٣) اسم الإشارة نحو: هذا، هذه؛ (٤) الاسم الموصول نحو: الذي، التي؛ (٥) المعرف بالأداة نحو: الكتاب؛ (٦) المضاف إلى واحد من الخمسة السابقة نحو: طالبُ العلمِ.</li><li><strong>شروط عمل «ما» الحجازية عمل «ليس»:</strong> (١) ألا يتقدم خبرها على اسمها؛ (٢) ألا يتقدم معمول الخبر على الاسم (إلا إذا كان ظرفًا أو جارًا ومجرورًا)؛ (٣) ألا يقترن خبرها بـ«إلا»؛ (٤) ألا تزاد بعدها «إنْ» النافية.</li></ul>", "idHelp": "6 Ma'rifah: Dhamir, 'Alam, Isyarah, Maushul, Alif-Lam, Mudhaf ke ma'rifah. 4 Syarat 'Ma' Hijaziyah beramal seperti Laisa."}, {"id": "n1-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "n1-sq1", "prompt": "١- بمَ يُجر الممنوع من الصرف؟ ومتى يُجر بالكسرة؟", "pageRef": "ص ٥٥ – ٥٧", "easyHtml": "يُجر <strong>بالفتحة نيابة عن الكسرة</strong>، ويُجر بالكسرة إذا دخلت عليه <strong>(أل)</strong> أو <strong>أُضيف</strong>.", "answerHtml": "يُجر الممنوع من الصرف بالفتحة نيابة عن الكسرة ما لم يُضف أو تقترن به (أل)، فإذا اقترنت به (أل) أو أُضيف عاد إلى الجر بالكسرة على الأصل.", "idHelp": "Mamnu' minash sharf majrur dengan Fathah, kecuali jika memakai 'Al-' atau menjadi Mudhaf maka majrur dengan Kasrah."}, {"id": "n1-sq2", "prompt": "٢- كيف يُعرب الفعل المضارع المعتل الآخر في حالات الرفع والنصب والجزم؟", "pageRef": "ص ٦١ – ٦٥", "easyHtml": "<strong>الرفع:</strong> بضمة مقدرة؛ <strong>النصب:</strong> بفتحة ظاهرة على الواو والياء ومقدرة على الألف؛ <strong>الجزم:</strong> بحذف حرف العلة.", "answerHtml": "يُرفع بضمة مقدرة على آخره؛ ويُنصب بفتحة ظاهرة إن كان معتلًا بالواو أو الياء وبفتحة مقدرة إن كان معتلًا بالألف؛ ويُجزم <strong>بحذف حرف العلة</strong> نيابةً عن السكون.", "idHelp": "Rafa' = dhammah muqaddarah; Nashab = fathah zhahirah (waw/ya) atau muqaddarah (alif); Jazm = membuang huruf illat."}, {"id": "n1-sq3", "prompt": "٣- اذكر أقسام الخبر الثلاثة مع التمثيل لكل قسم.", "pageRef": "ص ٩١ – ١٠٠", "easyHtml": "(١) <strong>مفرد:</strong> العلمُ نورٌ؛ (٢) <strong>جملة</strong> (اسمية: الطالبُ أخلاقُه حسنةٌ، أو فعلية: المعلمُ يشرحُ)؛ (٣) <strong>شبه جملة:</strong> الكتابُ في الحقيبةِ.", "answerHtml": "ينقسم الخبر إلى ثلاثة أقسام: (١) خبر مفرد (ما ليس جملة ولا شبهها)؛ (٢) خبر جملة اسمية أو فعلية بشرط وجود رابط؛ (٣) خبر شبه جملة (ظرف أو جار ومجرور).", "idHelp": "3 Jenis Khabar: Mufrad, Jumlah (Ismiyah/Fi'liyah), Syibhul Jumlah (Zharaf/Jar-Majrur)."}, {"id": "n1-sq4", "prompt": "٤- أعرب الجملة الآتية: «كَانَ المُجْتَهِدَانِ فَرِحَيْنِ بِالنَّجَاحِ».", "pageRef": "ص ٤٣، ١٠٣", "easyHtml": "<strong>كَانَ:</strong> فعل ماضٍ ناقص ناسخ. <strong>المُجْتَهِدَانِ:</strong> اسم كان مرفوع بالألف لأنه مثنى. <strong>فَرِحَيْنِ:</strong> خبر كان منصوب بالياء لأنه مثنى. <strong>بِالنَّجَاحِ:</strong> جار ومجرور.", "answerHtml": "كان: فعل ماضٍ ناقص مبني على الفتح. المجتهدان: اسم كان مرفوع وعلامة رفعه الألف نيابةً عن الضمة لأنه مثنى. فرحين: خبر كان منصوب وعلامة نصبه الياء نيابةً عن الفتحة لأنه مثنى. بالنجاح: الباء حرف جر، والنجاح اسم مجرور بالكسرة.", "idHelp": "Kana = fi'il madhi naqish; al-Mujtahidani = isim kana marfu' dgn Alif (mutsanna); Farihaini = khabar kana manshub dgn Ya' (mutsanna)."}, {"id": "n1-sq5", "prompt": "٥- استخرج المعرب بعلامة فرعية وبين نوع العلامة في: «أَكْرَمَ الأُسْتَاذُ المُسْلِمِينَ وَأَثْنَى عَلَى المَسَاجِدِ».", "pageRef": "ص ٣٨، ٤٧، ٥٥", "easyHtml": "(١) <strong>المُسْلِمِينَ:</strong> منصوب بالياء (جمع مذكر سالم)؛ (٢) <strong>المَسَاجِدِ:</strong> هنا مجرور بالكسرة لأن فيه (أل)، فليس علامة فرعية!", "answerHtml": "الكلمة المعربة بعلامة فرعية هي <strong>«المُسْلِمِينَ»</strong> (مفعول به منصوب وعلامة نصبه الياء نيابةً عن الفتحة لأنه جمع مذكر سالم). أما «المساجدِ» فممنوع من الصرف لكنه اقترن بـ(أل) فجُر بالكسرة الأصلية!", "idHelp": "Jebakan cerdas! 'Al-Muslimina' tanda far'iyah (Ya' nashab). Sedangkan 'Al-Masajidi' meski shighah muntahal jumu', ia memakai 'Al-' sehingga kembali majrur dengan Kasrah asli!"}]}]}, {"title": "النموذج الثاني — مادة الصرف (ص ١٢١–١٥٢، ١٥٣–١٨٥)", "term": "تدريب شامل لقسم د. ياسين مهدي ود. عبد الجليل", "questions": [{"id": "s2-q1", "type": "essay", "header": "السؤال الأول:", "degree": "٢٥ درجة", "prompt": "عرِّف علم الصرف وما يدخله وما لا يدخله، ثم فرِّق بين همزة الوصل وهمزة القطع مع ذكر موضعين لكل منهما.", "pageRef": "ص ١٢١ – ١٣٠", "easyHtml": "<ul><li><strong>علم الصرف:</strong> علم بأصول يُعرف بها أحوال أبنية الكلمة التي ليست بإعراب ولا بناء. <strong>يدخل:</strong> الأسماء المعربة والأفعال المتصرفة؛ و<strong>لا يدخل:</strong> الحروف، والأسماء المبنية، والأفعال الجامدة.</li><li><strong>همزة الوصل:</strong> تُنطق في الابتداء وتسقط في الوصل (مثل: أمر الثلاثي: اكتبْ، ومصدر الخماسي: انطلاق).</li><li><strong>همزة القطع:</strong> تُنطق في الابتداء والوصل معًا (مثل: ماضي الرباعي وأمره ومصدره: أَكْرَمَ، والفعل المضارع للمتكلم: أَكْتُبُ).</li></ul>", "answerHtml": "<ul><li><strong>تعريف علم الصرف:</strong> تحويل الأصل الواحد إلى أمثلة مختلفة لمعانٍ مقصودة، أو علم يبحث في بنية الكلمة وما يطرأ عليها من تغيير. ويدخل في الأسماء المتمكنة المعربة والأفعال المتصرفة، ولا يدخل الحروف والجامد والمبني.</li><li><strong>همزة الوصل:</strong> همزة يُتوصل بها إلى النطق بالساكن، تثبت في أول الكلام وتسقط في درجه، ومن مواضعها: أمر الثلاثي (اضرب)، وماضي الخماسي والسداسي وأمرهما ومصدرهما (استخرج)، و(أل) التعريف.</li><li><strong>همزة القطع:</strong> همزة أصلية تثبت نطقًا وكتابةً في أول الكلام ودرجه، ومن مواضعها: ماضي الرباعي وأمره ومصدره (أحسن، إحسان)، وهمزة المضارعة، وجميع الحروف عدا (أل).</li></ul>", "idHelp": "Shorof hanya masuk ke Isim Mu'rab & Fi'il Mutasharrif. Hamzah Washal dibaca di awal saja (cth: perintah tsulatsi, mashdar khumasi/sudasi); Hamzah Qatha' dibaca di awal & tengah (cth: madhi/mashdar ruba'i, mudhari' mutakallim)."}, {"id": "s2-q2", "type": "tf", "header": "السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة (مع التصويب):", "degree": "٢٥ درجة", "items": [{"id": "s2-tf1", "statement": "١- الفعل الثلاثي المجرد له ستة أبواب في المضارع بحسب حركة عين الماضي وعين المضارع.", "pageRef": "ص ١٤٢ – ١٤٥", "easyHtml": "<strong>صح:</strong> وهي: نَصَرَ يَنْصُرُ، ضَرَبَ يَضْرِبُ، فَتَحَ يَفْتَحُ، عَلِمَ يَعْلَمُ، حَسِبَ يَحْسِبُ، كَرُمَ يَكْرُمُ.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.", "idHelp": "Benar. Fi'il tsulatsi mujarrad memiliki 6 wazan/bab."}, {"id": "s2-tf2", "statement": "٢- إذا أُسند الفعل الأجوف (مثل: قال، باع) إلى ضمير رفع متحرك بقيت عينه كما هي دون حذف.", "pageRef": "ص ١٦٤ – ١٦٨", "easyHtml": "<strong>خطأ:</strong> تُحذف عينه لالتقاء الساكنين، فيُقال: قُلْتُ، بِعْتُ.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. الصواب أنه <strong>تُحذف عينه</strong> لالتقاء الساكنين؛ نحو: قُلْتُ، وبِعْتُ، وخِفْتُ.", "idHelp": "Salah. Huruf tengah (ain fi'il) pada fi'il ajwaf dibuang saat bertemu dhamir rafa' mutaharrik (qultu, bi'tu)."}, {"id": "s2-tf3", "statement": "٣- الفعل الجامد هو الذي يلازم صورة واحدة ولا يتصرف، مثل: (ليس، عسى، نعم، بئس).", "pageRef": "ص ١٥٣", "easyHtml": "<strong>صح:</strong> الفعل الجامد لا يأتي منه مضارع ولا أمر.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>صحيحة</strong>.", "idHelp": "Benar. Fi'il jamid hanya punya satu bentuk (seperti laisa, 'asa, ni'ma, bi'sa)."}, {"id": "s2-tf4", "statement": "٤- يُثنى الاسم المقصور (مثل: فتى) بحذف ألفه مطلقًا عند التثنية.", "pageRef": "ص ١٧٧ – ١٨٠", "easyHtml": "<strong>خطأ:</strong> لا تُحذف الألف عند التثنية، بل تُرد إلى أصلها إن كانت ثالثة (فتيان)، وتُقلب ياءً إن كانت رابعة فأكثر.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. لا تُحذف ألف المقصور عند التثنية، بل تُرد إلى أصلها إن كانت ثالثة (عصوان، فتيان)، وتُقلب ياءً إن كانت رابعة فأكثر (مستشفيان).", "idHelp": "Salah. Alif pada isim maqshur tidak dibuang saat tatsniyah, melainkan dikembalikan ke asalnya (waw/ya) atau diubah menjadi ya."}, {"id": "s2-tf5", "statement": "٥- يدخل علم الصرف في الحروف والأسماء المبنية والأفعال الجامدة.", "pageRef": "ص ١٢١ – ١٢٢", "easyHtml": "<strong>خطأ:</strong> علم الصرف يختص بالأسماء المعربة والأفعال المتصرفة فقط.", "answerHtml": "<strong>الحكم:</strong> العبارة <strong>خاطئة</strong>. لا يدخل التصريف في الحروف ولا المبنيات ولا الأفعال الجامدة.", "idHelp": "Salah. Shorof tidak membahas huruf, isim mabni, maupun fi'il jamid."}]}, {"id": "s2-q3", "type": "essay", "header": "السؤال الثالث:", "degree": "٢٥ درجة", "prompt": "اذكر أحكام إسناد الفعل الناقص (مثل: دَعَا، رَمَى، رَضِيَ) إلى واو الجماعة وياء المخاطبة وتاء الفاعل مع الضبط بالشكل.", "pageRef": "ص ١٦٩ – ١٧٦", "easyHtml": "<ul><li><strong>إسناده لواو الجماعة وياء المخاطبة:</strong> يُحذف حرف العلة مطلقًا؛ فإن كان المحذوف ألفًا فُتح ما قبله (دَعَوْا، يَدْعُونَ)، وإن كان واوًا أو ياءً ضُمَّ قبل الواو وكُسر قبل الياء (رَضُوا، تَرْمِينَ).</li><li><strong>إسناده لتاء الفاعل (الماضي):</strong> لا يُحذف حرف العلة، بل تُرد الألف الثالثة إلى أصلها (دَعَوْتُ، رَمَيْتُ)، وتبقى الياء (رَضِيتُ).</li></ul>", "answerHtml": "<ul><li><strong>مع واو الجماعة:</strong> يُحذف حرف العلة؛ فإن كان المحذوف ألفًا بقي ما قبله مفتوحًا (دَعَوْا، رَمَوْا، يَرْضَوْنَ)، وإن كان ياءً أو واوًا ضُم ما قبل الواو (رَضُوا، يَدْعُونَ، يَرْمُونَ).</li><li><strong>مع ياء المخاطبة (في المضارع والأمر):</strong> يُحذف حرف العلة؛ فإن كان ألفًا بقي الفتح (تَرْضَيْنَ)، وإن كان واوًا أو ياءً كُسر ما قبل الياء (تَدْعِينَ، تَرْمِينَ).</li><li><strong>مع تاء الفاعل (في الماضي):</strong> تُرد الألف الثالثة إلى أصلها الواو أو الياء (دَعَوْتُ، رَمَيْتُ)، وإن كانت رابعة فأكثر قُلبت ياءً (أَعْطَيْتُ).</li></ul>", "idHelp": "Isnad Fi'il Naqish: dengan Waw Jama'ah & Ya Mukhathabah -> huruf akhir dibuang (da'au, ramau, tadmina). Dengan Ta' Fa'il -> huruf akhir dikembalikan ke asalnya (da'autu, ramaitu)."}, {"id": "s2-q4", "type": "subquestions", "header": "السؤال الرابع: أجب عما يلي:", "degree": "٢٥ درجة", "items": [{"id": "s2-sq1", "prompt": "١- زن الكلمات الآتية بالميزان الصرفي: (اسْتَخْرَجَ – قُلْ – يَعِدُ – انْطَلَقَ – بَعْثَرَ).", "pageRef": "ص ١٤٧ – ١٥٢", "easyHtml": "اسْتَخْرَجَ: <strong>اسْتَفْعَلَ</strong> | قُلْ: <strong>فُلْ</strong> | يَعِدُ: <strong>يَعِلُ</strong> | انْطَلَقَ: <strong>انْفَعَلَ</strong> | بَعْثَرَ: <strong>فَعْلَلَ</strong>.", "answerHtml": "<ul><li>اسْتَخْرَجَ: اسْتَفْعَلَ</li><li>قُلْ: فُلْ (لحذف العين)</li><li>يَعِدُ: يَعِلُ (لحذف الفاء الواو)</li><li>انْطَلَقَ: انْفَعَلَ</li><li>بَعْثَرَ: فَعْلَلَ (رباعي مجرد)</li></ul>", "idHelp": "Timbang huruf asli dengan fa-ain-lam, huruf tambahan tetap ditulis, huruf yang dibuang ikut dibuang di wazan (qul -> ful, ya'idu -> ya'ilu)."}, {"id": "s2-sq2", "prompt": "٢- صُغِ المضارع والأمر من الأفعال الآتية: (كَتَبَ – وَعَدَ – دَعَا).", "pageRef": "ص ١٤٠ – ١٤٦", "easyHtml": "كَتَبَ: <strong>يَكْتُبُ – اُكْتُبْ</strong> | وَعَدَ: <strong>يَعِدُ – عِدْ</strong> | دَعَا: <strong>يَدْعُو – اُدْعُ</strong>.", "answerHtml": "<ul><li>كَتَبَ ← يَكْتُبُ ← اُكْتُبْ</li><li>وَعَدَ ← يَعِدُ (تحذف الواو) ← عِدْ (لا يحتاج همزة وصل لتحرك أوله)</li><li>دَعَا ← يَدْعُو ← اُدْعُ (مبني على حذف حرف العلة)</li></ul>", "idHelp": "Perhatikan: wa'ada -> ya'idu -> 'id (tanpa hamzah washal karena ain-nya berharakat); da'a -> yad'u -> ud'u (buang huruf illat)."}, {"id": "s2-sq3", "prompt": "٣- قسِّم الفعل الصحيح إلى أقسامه الثلاثة، والفعل المعتل إلى أقسامه الأربعة مع مثال.", "pageRef": "ص ١٥٤ – ١٥٥", "easyHtml": "<strong>الصحيح:</strong> سالم (كَتَبَ)، مهموز (أَخَذَ)، مضعف (مَدَّ).<br><strong>المعتل:</strong> مثال (وَعَدَ)، أجوف (قَالَ)، ناقص (دَعَا)، لفيف (وَقَى/طَوَى).", "answerHtml": "<strong>الفعل الصحيح ٣ أقسام:</strong> السالم (سلم من الهمز والتضعيف كـ شَرِبَ)، المهموز (أحد أصوله همزة كـ سَأَلَ)، المضعف (ما تكررت عينه ولامه كـ شَدَّ أو زَلْزَلَ).<br><strong>الفعل المعتل ٤ أقسام:</strong> المثال (أوله علة كـ وَعَدَ)، الأجوف (وسطه علة كـ بَاعَ)، الناقص (آخره علة كـ رَمَى)، اللفيف (فيه حرفا علة: مفروق كـ وَفَى، ومقرون كـ طَوَى).", "idHelp": "Shahih: Salim, Mahmuz, Mudha'af. Mu'tal: Mitsal (awal), Ajwaf (tengah), Naqish (akhir), Lafif (dua huruf illat)."}, {"id": "s2-sq4", "prompt": "٤- ثنِّ الأسماء الآتية: (عَصَا – قَاضٍ – صَحْرَاء).", "pageRef": "ص ١٧٧ – ١٨٢", "easyHtml": "عَصَا: <strong>عَصَوَانِ</strong> | قَاضٍ: <strong>قَاضِيَانِ</strong> | صَحْرَاء: <strong>صَحْرَاوَانِ</strong>.", "answerHtml": "<ul><li>عَصَا (مقصور ثالثه واو): عَصَوَانِ (تُرد الألف لأصلها الواو)</li><li>قَاضٍ (منقوص): قَاضِيَانِ (تُرد الياء المحذوفة)</li><li>صَحْرَاء (ممدود همزته للتأنيث): صَحْرَاوَانِ (تُقلب الهمزة واوًا)</li></ul>", "idHelp": "'Asha (asal waw) -> 'Ashawani; Qadhin (manqush) -> Qadhiyani; Shahra' (hamzah ta'nits) -> Shahrawani."}, {"id": "s2-sq5", "prompt": "٥- اجمع الأسماء الآتية جمع مذكر سالمًا مع بيان التغيير: (مُصْطَفَى – القَاضِي).", "pageRef": "ص ١٨٣ – ١٨٤", "easyHtml": "مُصْطَفَى: <strong>مُصْطَفَوْنَ</strong> (تُحذف الألف ويُفتح ما قبلها) | القَاضِي: <strong>القَاضُونَ</strong> (تُحذف الياء ويُضم ما قبلها للواو).", "answerHtml": "<ul><li><strong>مُصْطَفَى (مقصور):</strong> مُصْطَفَوْنَ / مُصْطَفَيْنَ؛ تُحذف ألفه ويبقى ما قبلها مفتوحًا دلالةً عليها.</li><li><strong>القَاضِي (منقوص):</strong> القَاضُونَ / القَاضِينَ؛ تُحذف ياؤه ويُضم ما قبل الواو رفعًا ويُكسر ما قبل الياء نصبًا وجرًا.</li></ul>", "idHelp": "Jamak Mudzakkar Salim: Isim Maqshur dibuang alifnya & difathah sebelumnya (Musthafawna); Isim Manqush dibuang ya'-nya & didhammah sebelum waw (al-Qadhuna)."}]}]}];
+const SUBJECT_AR = "اللغة العربية: النحو والصرف";
+const CODE = "١٢١٢";
+let activeTab = 0;
+let allAnswersShown = false;
+let timerSeconds = 7200;
+let timerInterval = null;
+
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = EXAMS.map((ex, i) => `
+    <button class="tab-btn ${i === activeTab ? 'active' : ''}" onclick="switchTab(${i})">
+      <span class="t-title">${ex.title}</span>
+      <span class="t-sub">${ex.term}</span>
+    </button>
+  `).join('');
+}
+function switchTab(idx) {
+  activeTab = idx; allAnswersShown = false;
+  document.getElementById('toggleAllBtn').innerText = '👁️ إظهار كل الإجابات';
+  renderTabs(); renderExam();
+}
+function renderExam() {
+  const exam = EXAMS[activeTab];
+  let html = `
+    <div class="exam-sheet">
+      <div class="azhar-header">
+        <table>
+          <tr><th>جامعة الأزهر</th><th>المادة</th><td>${SUBJECT_AR}</td><th>كود المادة</th><td>${CODE}</td></tr>
+          <tr><th>كلية الشريعة والقانون بالقاهرة</th><th>الفرقة / الشعبة</th><td>الأولى — شريعة إسلامية</td><th>الزمن / الدرجة</th><td>ساعتان / (١٠٠) درجة</td></tr>
+        </table>
+        <div class="azhar-banner">${exam.title} — ${exam.term}</div>
+      </div>
+      <div class="bismillah"><span>أجب عما يأتي:</span><span style="font-size:0.9rem;font-family:'Cairo',sans-serif;color:var(--muted);">الدرجة الكلية: ١٠٠ درجة (٤ أسئلة × ٢٥ درجة)</span></div>
+  `;
+  exam.questions.forEach((q) => {
+    if (q.type === 'essay') {
+      html += `
+        <div class="q-block">
+          <div class="q-head"><div class="q-title"><strong>${q.header}</strong> ${q.prompt}</div><span class="q-deg">${q.degree}</span></div>
+          <textarea class="practice-area" placeholder="اكتب محاولة إجابتك هنا للتدريب..."></textarea>
+          <div class="q-actions">
+            <button class="ans-toggle" onclick="toggleBox('ans-${q.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+            <button class="id-toggle" onclick="toggleBox('id-${q.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+          </div>
+          <div class="answer-box" id="ans-${q.id}">
+            <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ (المعنى الواضح)</span><div class="easy-text">${q.easyHtml}</div></div>
+            <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${q.pageRef}</span>
+            <div class="answer-text">${q.answerHtml}</div>
+          </div>
+          <div class="id-box" id="id-${q.id}"><strong>Panduan Makna:</strong> ${q.idHelp}</div>
+        </div>`;
+    } else {
+      html += `<div class="q-block"><div class="q-head"><div class="q-title"><strong>${q.header}</strong></div><span class="q-deg">${q.degree}</span></div>`;
+      q.items.forEach((it) => {
+        const titleTxt = it.statement || it.prompt;
+        html += `
+          <div class="subq-card">
+            <div class="subq-title">${titleTxt}</div>
+            <textarea class="practice-area" style="min-height:64px;" placeholder="اكتب إجابتك هنا للتدريب..."></textarea>
+            <div class="q-actions">
+              <button class="ans-toggle" onclick="toggleBox('ans-${it.id}')">📖 عرض الإجابة (السهلة + الكتاب)</button>
+              <button class="id-toggle" onclick="toggleBox('id-${it.id}')">🇮🇩 Ringkasan Makna (ID)</button>
+            </div>
+            <div class="answer-box" id="ans-${it.id}">
+              <div class="easy-box"><span class="easy-label">⚡ صيغة مختصرة سهلة للحفظ</span><div class="easy-text">${it.easyHtml}</div></div>
+              <span class="answer-label">📖 الإجابة التفصيلية الموافقة للكتاب</span><span class="page-chip">المرجع: ${it.pageRef}</span>
+              <div class="answer-text">${it.answerHtml}</div>
+            </div>
+            <div class="id-box" id="id-${it.id}"><strong>Inti Makna:</strong> ${it.idHelp}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+  });
+  html += `</div>`;
+  document.getElementById('examContainer').innerHTML = html;
+}
+function toggleBox(id) { const el = document.getElementById(id); if (el) el.classList.toggle('open'); }
+function toggleAllAnswers() {
+  allAnswersShown = !allAnswersShown;
+  document.querySelectorAll('.answer-box').forEach((el) => el.classList.toggle('open', allAnswersShown));
+  document.getElementById('toggleAllBtn').innerText = allAnswersShown ? '🙈 إخفاء الإجابات' : '👁️ إظهار كل الإجابات';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timerBtn');
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.innerText = '▶ استئناف'; }
+  else {
+    btn.innerText = '⏸ إيقاف';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) timerSeconds--;
+      const h = String(Math.floor(timerSeconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((timerSeconds%3600)/60)).padStart(2,'0');
+      const s = String(timerSeconds%60).padStart(2,'0');
+      document.getElementById('timerDisplay').innerText = `${h}:${m}:${s}`;
+      const mob = document.getElementById('mobTimerTxt');
+      if (mob) mob.innerText = `${h}:${m}`;
+    }, 1000);
+  }
+}
+renderTabs(); renderExam();
+</script>
+</body>
+</html>
